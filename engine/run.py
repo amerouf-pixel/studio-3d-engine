@@ -321,7 +321,7 @@ def generate_3d_site_with_gemini(api_key: str, project: dict, payload: dict) -> 
     try {
       const THREE = await import('https://unpkg.com/three@0.169.0/build/three.module.js');
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      const mobileQuery = window.matchMedia('(max-width: 759px)');
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
@@ -405,6 +405,8 @@ def generate_3d_site_with_gemini(api_key: str, project: dict, payload: dict) -> 
 
       const resize = () => {
         const rect = canvas.getBoundingClientRect();
+        const pixelRatioLimit = mobileQuery.matches ? 1.5 : 2;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioLimit));
         renderer.setSize(rect.width, rect.height, false);
         camera.aspect = rect.width / Math.max(rect.height, 1);
         camera.updateProjectionMatrix();
@@ -415,8 +417,17 @@ def generate_3d_site_with_gemini(api_key: str, project: dict, payload: dict) -> 
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const clock = new THREE.Clock();
+      let animationFrame = 0;
+      let visibleInViewport = true;
+      let running = false;
+
       function animate() {
-        requestAnimationFrame(animate);
+        animationFrame = 0;
+        if (document.hidden || !visibleInViewport) {
+          running = false;
+          return;
+        }
+
         const elapsed = clock.getElapsedTime();
         target.x += (pointer.x - target.x) * .045;
         target.y += (pointer.y - target.y) * .045;
@@ -427,8 +438,38 @@ def generate_3d_site_with_gemini(api_key: str, project: dict, payload: dict) -> 
         core.rotation.y = -motion * .22;
         grid.position.z = reducedMotion ? 0 : Math.sin(motion * .25) * .35;
         renderer.render(scene, camera);
+        animationFrame = requestAnimationFrame(animate);
       }
-      animate();
+
+      function startAnimation() {
+        if (running || document.hidden || !visibleInViewport) return;
+        running = true;
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          running = false;
+          cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        } else {
+          startAnimation();
+        }
+      });
+
+      const viewportObserver = new IntersectionObserver(entries => {
+        visibleInViewport = entries[0].isIntersecting;
+        if (visibleInViewport) {
+          startAnimation();
+        } else {
+          running = false;
+          cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        }
+      }, { threshold: 0 });
+      viewportObserver.observe(canvas);
+
+      startAnimation();
     } catch (error) {
       console.warn('WebGL indisponible, fallback visuel activé.', error);
       canvas.hidden = true;
