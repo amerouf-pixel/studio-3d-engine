@@ -1,0 +1,305 @@
+[
+ {
+  "name": "d_hero",
+  "yaw": -38,
+  "pitch": 18,
+  "dist": 720,
+  "target": [
+   0,
+   62,
+   0
+  ],
+  "fov": 30,
+  "w": 2400,
+  "h": 1350
+ },
+ {
+  "name": "d_face",
+  "yaw": 0,
+  "pitch": 5,
+  "dist": 1400,
+  "target": [
+   0,
+   70,
+   0
+  ],
+  "fov": 11,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "d_profil",
+  "yaw": -90,
+  "pitch": 3,
+  "dist": 1400,
+  "target": [
+   0,
+   70,
+   0
+  ],
+  "fov": 11,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "d_dessus",
+  "yaw": 0,
+  "pitch": 90,
+  "dist": 1700,
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 11,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "d_replie",
+  "yaw": -38,
+  "pitch": 22,
+  "dist": 600,
+  "target": [
+   0,
+   58,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "fold": 1
+ },
+ {
+  "name": "d_detail1",
+  "yaw": -20,
+  "pitch": 6,
+  "dist": 400,
+  "target": [
+   0,
+   59,
+   45
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "d_detail2",
+  "yaw": 20,
+  "pitch": 40,
+  "dist": 320,
+  "target": [
+   55,
+   114,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "d_detail3",
+  "yaw": 62,
+  "pitch": 14,
+  "dist": 300,
+  "target": [
+   105,
+   76,
+   -14
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "d_arriere",
+  "yaw": 148,
+  "pitch": 14,
+  "dist": 620,
+  "target": [
+   0,
+   62,
+   -30
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "k0_noir",
+  "yaw": -38,
+  "pitch": 20,
+  "dist": 620,
+  "target": [
+   0,
+   58,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "fold": 1,
+  "exposure": 0.08
+ },
+ {
+  "name": "k1_replie",
+  "yaw": -38,
+  "pitch": 20,
+  "dist": 620,
+  "target": [
+   0,
+   58,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "fold": 1
+ },
+ {
+  "name": "k15_mi",
+  "yaw": -38,
+  "pitch": 19,
+  "dist": 680,
+  "target": [
+   0,
+   60,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "fold": 0.5,
+  "stagger": true
+ },
+ {
+  "name": "k2_deplie",
+  "yaw": -38,
+  "pitch": 18,
+  "dist": 740,
+  "target": [
+   0,
+   62,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "k3_detail1",
+  "yaw": -20,
+  "pitch": 6,
+  "dist": 400,
+  "target": [
+   0,
+   59,
+   45
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "k4_detail2",
+  "yaw": 20,
+  "pitch": 40,
+  "dist": 320,
+  "target": [
+   55,
+   114,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "k5_detail3",
+  "yaw": 62,
+  "pitch": 14,
+  "dist": 300,
+  "target": [
+   105,
+   76,
+   -14
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "k6_arriere",
+  "yaw": 142,
+  "pitch": 16,
+  "dist": 660,
+  "target": [
+   0,
+   62,
+   -30
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "k7_dessus",
+  "yaw": 0,
+  "pitch": 90,
+  "dist": 620,
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "name": "f_graphite",
+  "yaw": -38,
+  "pitch": 18,
+  "dist": 720,
+  "target": [
+   0,
+   62,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "finish": "graphite"
+ },
+ {
+  "name": "f_argent",
+  "yaw": -38,
+  "pitch": 18,
+  "dist": 720,
+  "target": [
+   0,
+   62,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "finish": "argent"
+ },
+ {
+  "name": "f_ardoise",
+  "yaw": -38,
+  "pitch": 18,
+  "dist": 720,
+  "target": [
+   0,
+   62,
+   0
+  ],
+  "fov": 30,
+  "w": 1600,
+  "h": 900,
+  "finish": "ardoise"
+ }
+]

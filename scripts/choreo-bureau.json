@@ -1,0 +1,6 @@
+{"dur": 56, "warm": 0.2,
+ "path": [[4.2, 31.0, "chap:4:0.9"],
+  [32.0, 35.0, "sel:.clients:-40"], [35.8, 38.6, "sel:#services:20"], [39.4, 41.6, "sel:.method:40"], [42.4, 44.4, "sel:.tools:40"],
+  [45.2, 47.2, "sel:#offres:40"], [48.6, 50.4, "sel:.faqs:40"], [51.4, 53.2, "sel:#contact"], [53.8, 55.6, "end"]],
+ "clicks": [[47.6, "[data-mode=abo]"], [50.9, ".qa:nth-child(2) button"]],
+ "mouse": [[0, 1300, 560]]}

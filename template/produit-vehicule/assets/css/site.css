@@ -1,0 +1,401 @@
+/* Gabarit « produit-vehicule » · feuille de style
+   Un véhicule (ou un produit qu'on vient essayer) révélé en studio au défilement, puis Sur la route, Intérieur,
+   Versions et Essai. Thème sombre par défaut ; thème clair avec data-theme="clair" sur <html>.
+   Une seule couleur d'accent (--accent, la couleur du feu arrière) : filets, unités, numéro de chapitre actif,
+   progression, coches et focus. Police : Mona Sans (variable, locale) ; « Contour Produit » = instances figées de
+   Mona Sans aux tracés fusionnés, pour le mot géant (jamais de -webkit-text-stroke sur une police variable).
+   Chaque section est délimitée par les mêmes repères que dans index.html et site.js (« SECTION nom : début / fin »). */
+
+/* ===== SECTION commun : début ===== */
+@font-face{font-family:'Mona Sans';src:url(../fonts/mona-sans-var.woff2) format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:'Contour Produit';src:url(../fonts/contour-produit-200.woff2) format('woff2');font-weight:200;font-display:block}
+@font-face{font-family:'Contour Produit';src:url(../fonts/contour-produit-300.woff2) format('woff2');font-weight:300;font-display:block}
+
+/* thème sombre (par défaut) */
+:root{
+  --fond:#050506; --fond-rgb:5,5,6;             /* fond de page et du studio (les voiles et vignettages vont vers lui) */
+  --texte:#ECEEF0; --texte-rgb:236,238,240;     /* texte principal (et base des bordures fines) */
+  --texte2:#9095A0;                             /* petits libellés */
+  --texte3:#7A7F88;                             /* notes, mentions, pied de page */
+  --doux:#B8BCC4;                               /* paragraphes */
+  --doux2:#C9CDD3;                              /* textes posés sur les photos */
+  --filet:rgba(236,238,240,.14);
+  --accent:#FF3B3B; --accent-rgb:255,59,59;     /* seule couleur d'accent */
+  --erreur:#FF7A7A;
+  --champ-fond:rgba(255,255,255,.035); --champ-fond-focus:rgba(255,255,255,.06);
+  --carte-fond:rgba(255,255,255,.025); --carte-fond-on:rgba(255,255,255,.06);
+  --bouton-fond:transparent; --bouton-texte:#fff; --bouton-bord:rgba(255,255,255,.32);
+  --bouton-survol:#F4F8FF; --bouton-survol-texte:#050506; --bouton-survol-bord:#fff;
+  --envoyer-fond:#ECEEF0; --envoyer-texte:#050506;
+  --nav:#7A7F88; --nav-on:#F3F3F1; --nav-n:rgba(236,238,240,.55);
+  --mention-a:.5;
+  --mot-degrade:linear-gradient(180deg,#F4F5F6 8%,#BFC3C9 52%,#80858D 96%);   /* mot géant : acier clair */
+  --intro-trait:rgba(244,248,255,.95); --intro-pose:rgba(236,238,240,.42); --intro-lueur:drop-shadow(0 0 6px rgba(255,255,255,.25));
+  --piste:rgba(255,255,255,.55);
+  --trainee:linear-gradient(180deg,rgba(255,80,70,.9) 0,rgba(255,59,59,.22) 14%,rgba(255,59,59,.07) 48%,rgba(255,59,59,0) 100%); --trainee-mode:screen;
+  --schema:dark;
+  --recul:.68;      /* plan reculé : le véhicule occupe ≈ 60 % de la largeur (1 sur écran portrait) */
+  --ratio:1.7684;   /* format des images clés du film (2688 × 1520) : boîte de la vidéo et du calque */
+  --f:'Mona Sans',system-ui,sans-serif; --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+/* thème clair : tout le site en clair, film compris (film tourné en studio blanc ou gris clair). Gris neutres froids,
+   jamais de beige ni de crème. Contrastes : petit texte ≥ 4,5:1, grand texte ≥ 3:1 sur #f5f5f7 et #ffffff. */
+[data-theme="clair"]{
+  --fond:#f5f5f7; --fond-rgb:245,245,247;
+  --texte:#1d1d1f; --texte-rgb:29,29,31;
+  --texte2:#6e6e73; --texte3:#6e6e73; --doux:#424245; --doux2:#1d1d1f;
+  --filet:rgba(0,0,0,.10);
+  --accent:#D70015; --accent-rgb:215,0,21;
+  --erreur:#C30017;
+  --champ-fond:#ffffff; --champ-fond-focus:#ffffff;
+  --carte-fond:#ffffff; --carte-fond-on:#ffffff;
+  --bouton-fond:#1d1d1f; --bouton-texte:#fff; --bouton-bord:#1d1d1f;
+  --bouton-survol:#3a3a3d; --bouton-survol-texte:#fff; --bouton-survol-bord:#3a3a3d;
+  --envoyer-fond:#1d1d1f; --envoyer-texte:#fff;
+  --nav:#6e6e73; --nav-on:#1d1d1f; --nav-n:#6e6e73;
+  --mention-a:.7;
+  --mot-degrade:linear-gradient(180deg,#6B7078 8%,#3A3D43 52%,#1D1F23 96%);   /* mot géant : acier foncé */
+  --intro-trait:rgba(29,29,31,.9); --intro-pose:rgba(29,29,31,.5); --intro-lueur:none;
+  --piste:rgba(29,29,31,.28);
+  --trainee:linear-gradient(180deg,rgba(215,0,21,.75) 0,rgba(215,0,21,.2) 14%,rgba(215,0,21,.06) 48%,rgba(215,0,21,0) 100%); --trainee-mode:multiply;
+  --schema:light;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--fond);color-scheme:var(--schema)}
+body{color:var(--texte);background:var(--fond);font-family:var(--f);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:1px solid var(--texte);outline-offset:4px}
+
+/* petites capitales espacées (dans la police principale), précédées d'un filet d'accent */
+.label{font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-stretch:115%;font-weight:400;display:flex;gap:14px;align-items:center;color:var(--texte2);font-variant-numeric:tabular-nums}
+.label::before{content:"";width:27px;height:1px;background:var(--accent);flex:none}
+/* titres et paragraphes des sections après le film */
+.titre{font-weight:300;font-stretch:112%;font-size:clamp(34px,4.4vw,72px);line-height:1.02;letter-spacing:-.025em;margin-top:22px;text-wrap:balance}
+.texte{margin-top:22px;font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:var(--doux);max-width:34em;text-wrap:pretty}
+
+/* bouton : au survol, un fond se déploie depuis la gauche et un trait lumineux le traverse */
+.bouton{position:relative;display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-stretch:115%;color:var(--bouton-texte);background:var(--bouton-fond);text-decoration:none;padding:13px 18px 12px;border:1px solid var(--bouton-bord);overflow:hidden;isolation:isolate;transition:border-color .4s var(--ease),color .4s var(--ease)}
+.bouton::before{content:"";position:absolute;inset:0;background:var(--bouton-survol);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1}
+.bouton::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 10px #fff,0 0 22px rgba(255,255,255,.7);opacity:0;transform:translateX(-4px)}
+.bouton:hover{color:var(--bouton-survol-texte);border-color:var(--bouton-survol-bord)}
+.bouton:hover::before{transform:scaleX(1)}
+.bouton:hover::after{animation:lame .45s var(--ease) forwards}
+@keyframes lame{0%{opacity:1;transform:translateX(0)}90%{opacity:1}100%{opacity:0;transform:translateX(var(--w,240px))}}
+
+/* en-tête : texte blanc en mode « différence » → lisible sur fond sombre comme sur fond clair ou sur une photo */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:26px var(--pad);pointer-events:none;mix-blend-mode:difference}
+.top a{pointer-events:auto;color:#fff;text-decoration:none}
+.top__logo{font-size:13px;font-weight:500;font-stretch:125%;letter-spacing:.42em;text-transform:uppercase}
+.top__cta{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-stretch:112%}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:41;box-shadow:0 0 10px rgba(var(--accent-rgb),.55)}
+.mention{position:fixed;right:var(--pad);bottom:16px;z-index:41;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,var(--mention-a));mix-blend-mode:difference;pointer-events:none}
+
+/* pied de page */
+.pied{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:26px var(--pad) 48px;color:var(--texte3);font-size:12px;line-height:1.7;border-top:1px solid rgba(var(--texte-rgb),.08)}
+.pied a{color:var(--texte);text-decoration:none}
+.pied .haut{font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+/* ===== SECTION commun : fin ===== */
+
+
+/* ===== SECTION film : début ===== */
+/* hauteur = (D + 1) écrans : recalculée par site.js depuis la constante D */
+.film{position:relative;height:1170vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--fond)}
+/* boîte au format des images clés, qui couvre l'écran */
+.cover{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * var(--ratio)));height:calc(max(100vw,calc(100vh * var(--ratio))) / var(--ratio));transform:translate(-50%,-50%)}
+.cover>img,.cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Kling rend l'image clé étirée en 16:9 : la vidéo est remise au format de l'image (raccord exact avec le calque) */
+.cover>video,#occl>img{object-fit:fill}
+/* plan reculé (il faut que ça respire) ; bords fondus 9 %/91 % × 10 %/72 % vers le fond */
+.plateau{position:absolute;inset:0;transform:scale(var(--recul));transform-origin:50% 45%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 72%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 72%,transparent);mask-composite:intersect}
+/* vignettage doux par-dessus : le studio se perd dans le fond sans dessiner de cadre */
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% 66% at 50% 44%,transparent 55%,rgba(var(--fond-rgb),.55) 80%,var(--fond) 100%)}
+
+/* mot d'intro en tracés vectoriels : chaque lettre se dessine au chargement.
+   Largeur ≈ 6,6vw par lettre (10 lettres = 66vw) : ici 7 lettres. Décalé à gauche (47 %) pour ne pas passer sous le menu. */
+.intro{position:absolute;left:47%;top:46%;transform:translate(-50%,-50%);width:min(42vw,845px);pointer-events:none}
+.intro__svg{display:block;width:100%;height:auto;overflow:visible}
+.intro__svg path{fill:none;stroke:var(--intro-trait);stroke-width:6;stroke-linejoin:round;filter:var(--intro-lueur)}
+
+/* mot géant derrière le véhicule (instances aux tracés fusionnés), en dégradé acier, lettre par lettre */
+.mot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Contour Produit',var(--f);font-weight:300;font-stretch:normal;font-size:clamp(56px,13.4vw,300px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.mot span{display:inline-block;opacity:0;background:var(--mot-degrade);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .005em}
+
+/* voile de lecture derrière la légende (bas gauche) */
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 62% at 0% 100%,rgba(var(--fond-rgb),.74),rgba(var(--fond-rgb),.46) 38%,transparent 72%);transition:opacity .8s var(--ease)}
+/* légende : un seul emplacement, bas gauche, pendant le mouvement */
+.cap{position:absolute;left:var(--pad);bottom:clamp(3rem,9vh,6.5rem);width:min(36rem,82vw);opacity:0}
+.cap .label{color:rgba(var(--texte-rgb),.62)}
+.cap p{margin-top:16px;font-size:clamp(19px,1.75vw,27px);line-height:1.32;color:var(--texte);text-wrap:pretty}
+/* compteur odomètre (bas droite) : le chiffre sort par le haut avec un flou */
+.count{position:absolute;right:var(--pad);bottom:clamp(3rem,9vh,6.5rem);font-weight:200;font-stretch:115%;font-size:clamp(40px,4.6vw,72px);line-height:1;display:flex;align-items:flex-end;gap:10px;font-variant-numeric:tabular-nums;transition:opacity .5s var(--ease)}
+.count small{font-size:11px;letter-spacing:.3em;color:var(--texte2);padding-bottom:8px}
+.count__n{display:inline-block;height:1em;overflow:hidden}
+.count__n span{display:block;transition:transform .3s var(--ease),filter .3s}
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--texte2);font-size:10px;letter-spacing:.42em;text-transform:uppercase;transition:opacity .4s}
+
+/* chiffres clés autour du véhicule (coins 24vh / 58vh), unités en accent */
+.chiffres{position:absolute;inset:0;pointer-events:none}
+.chiffre{position:absolute;opacity:0}
+.chiffre b{display:flex;align-items:flex-start;gap:.1em;font-weight:200;font-stretch:118%;font-size:clamp(44px,5vw,84px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--texte)}
+.chiffre sup{font-size:.3em;font-weight:400;color:var(--accent);margin-top:.5em;letter-spacing:.04em}
+.chiffre>span{display:block;margin-top:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-stretch:115%;color:var(--texte2)}
+.chiffre.g1{left:var(--pad);top:24vh}.chiffre.g2{left:var(--pad);top:58vh}
+.chiffre.d1{right:var(--pad);top:24vh;text-align:right}.chiffre.d2{right:var(--pad);top:58vh;text-align:right}
+.chiffre.d1 b,.chiffre.d2 b{justify-content:flex-end}
+.source{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;opacity:0;width:min(640px,86vw)}
+.source p{font-size:13px;letter-spacing:.04em;color:var(--texte2)}
+
+/* départ du véhicule : reflets du sol qui filent, traînée du feu arrière (position du feu sur le calque de fin) */
+.piste{position:absolute;inset:0;pointer-events:none;opacity:0}
+.piste i{position:absolute;top:-70%;bottom:-10%;width:2px;background:repeating-linear-gradient(180deg,transparent 0 140px,transparent 140px,var(--piste) 190px,transparent 330px,transparent 330px 520px);filter:blur(1.5px)}
+.piste i:nth-child(1){left:26%}.piste i:nth-child(2){left:37%;opacity:.6}.piste i:nth-child(3){left:63%;opacity:.6}.piste i:nth-child(4){left:74%}
+.trainee i{position:absolute;left:46%;width:8%;top:93.2%;height:0;background:var(--trainee);filter:blur(5px);border-radius:3px;mix-blend-mode:var(--trainee-mode)}
+
+/* ordre des calques : le détouré passe SOUS la vidéo et sous le même vignettage. Au relais, la vidéo identique le
+   recouvre exactement ; quand elle s'efface, on découvre le détouré (et le mot derrière lui). Posé au-dessus,
+   les deux fondus de bord s'additionnent et le haut et le bas s'éclaircissent d'un coup. */
+.stage>.mot,.stage>.piste{z-index:1}
+.stage>.plateau--net{z-index:2}
+.stage>#plateau{z-index:3}
+.stage::after{z-index:4}
+.stage>.intro,.stage>.chiffres,.stage>.source,.stage>.cap,.stage>.count,.stage>.hint,.stage>.veil{z-index:5}
+
+/* menu des chapitres : vertical, à droite, au milieu de l'écran ; masqué dès la fin du film */
+.chap{position:fixed;right:var(--pad);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:6px;transition:opacity .5s var(--ease)}
+.chap a{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0 9px 46px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;font-stretch:115%;color:var(--nav);text-decoration:none;transition:color .6s var(--ease),transform .7s var(--ease)}
+.chap a::before{content:attr(data-n);font-size:9.5px;letter-spacing:.2em;color:var(--nav-n);font-variant-numeric:tabular-nums;transition:color .6s var(--ease)}
+.chap a::after{content:"";position:absolute;right:calc(100% - 34px);top:50%;width:28px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease)}
+.chap a.on{color:var(--nav-on);transform:translateX(-10px)}
+.chap a.on::before{color:var(--accent)}
+.chap a.on::after{transform:scaleX(1)}
+
+@media (max-width:860px){
+  .chap,.count{display:none}
+  .chiffre b{font-size:34px}
+  .chiffre.g1,.chiffre.d1{top:13vh}.chiffre.g2,.chiffre.d2{top:auto;bottom:14vh}
+  .source{display:none}
+}
+/* écran portrait : le film en bande fondue de 112vw ; le dernier plan grossit (zoomAt dans site.js) et le fondu de
+   la bande s'efface en même temps, pour que vidéo et détouré aient le même bord au relais */
+@media (max-aspect-ratio:1/1){
+  :root{--recul:1}
+  .plateau{transform-origin:50% 42%;-webkit-mask-image:none;mask-image:none}
+  .stage .cover{width:112vw;height:calc(112vw / var(--ratio));top:42%;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent,#000 16%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+  .plateau--net,.plateau--net .cover{-webkit-mask-image:none!important;mask-image:none!important}
+  .plateau--net{transform-origin:50% 42%}
+  .stage::after{background:radial-gradient(90% 60% at 50% 42%,transparent 60%,rgba(var(--fond-rgb),.5) 85%,var(--fond) 100%)}
+  .intro{width:54vw;left:50%;top:42%}
+  .mot{top:42%;font-size:15vw}
+  .cap{left:22px;right:22px;width:auto;bottom:7vh}
+  .cap p{font-size:18px}
+  .chiffre{width:44vw}
+  .chiffre b{font-size:36px}
+  .chiffre>span{font-size:9px;letter-spacing:.2em;line-height:1.5;margin-top:8px}
+  .chiffre.g1,.chiffre.d1{top:11vh}.chiffre.g2,.chiffre.d2{top:auto;bottom:9vh}
+  .chiffre.g1,.chiffre.g2{left:22px}.chiffre.d1,.chiffre.d2{right:22px}
+  .piste i:nth-child(1){left:12%}.piste i:nth-child(4){left:88%}
+}
+/* ===== SECTION film : fin ===== */
+
+
+/* ===== SECTION route : début ===== */
+/* Sur la route : la 1re scène sort du noir (fondu, l'image se pose), puis chaque scène monte par le bas avec un bord
+   fondu de 18 % pendant que la précédente s'assombrit. Jamais de fondu enchaîné entre deux photos du véhicule.
+   La section monte par-dessus la fin de la scène du film (marge négative) : après un départ, la suite arrive tout de suite. */
+.route{position:relative;height:520vh;margin-top:-100vh;z-index:5}  /* -100vh : la route prend le relais dès que le film se décroche (aucun écran noir entre les deux) */
+.route__stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0}
+.scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.route__voile{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(var(--fond-rgb),.6) 0,rgba(var(--fond-rgb),0) 20%,rgba(var(--fond-rgb),0) 50%,rgba(var(--fond-rgb),.66) 76%,rgba(var(--fond-rgb),.95) 100%),linear-gradient(90deg,rgba(var(--fond-rgb),.5),rgba(var(--fond-rgb),0) 45%)}
+.route__kicker{position:absolute;left:var(--pad);top:clamp(96px,13vh,140px);opacity:0}
+.route__kicker h2{margin-top:14px;font-weight:300;font-size:clamp(15px,1.15vw,18px);color:var(--doux2);letter-spacing:.01em}
+.route__textes{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(44px,9vh,100px);height:clamp(150px,22vh,230px)}
+.rt{position:absolute;left:0;bottom:0;max-width:640px}
+.rt__n{display:block;font-size:11px;letter-spacing:.32em;color:var(--texte2);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s var(--ease)}
+/* un grand mot par scène, qui sort d'un masque ; il sort à 150 % avec un fondu (à 105 %, accents et jambages restent visibles) */
+.rt__mot{overflow:hidden;margin-top:10px;font-weight:300;font-stretch:112%;font-size:clamp(46px,6.4vw,112px);line-height:1;letter-spacing:-.035em;padding-bottom:.06em}
+.rt__mot span{display:block;transform:translateY(150%);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.1,1),opacity .6s var(--ease)}
+.rt p{margin-top:16px;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--doux2);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+/* délais décalés (sortie .25 s, mot .28 s, phrase .4 s) : les textes qui se remplacent ne se chevauchent pas */
+.rt.on .rt__n,.rt.on p{opacity:1;transform:none;transition-delay:.4s}
+.rt.on .rt__mot span{transform:none;opacity:1;transition-delay:.28s}
+.rt:not(.on) p,.rt:not(.on) .rt__n{transition-duration:.25s;transition-delay:0s}
+.rt.passe .rt__mot span{transform:translateY(-150%);opacity:0;transition-duration:.6s}
+.route__traits{position:absolute;right:var(--pad);bottom:clamp(52px,9.6vh,108px);list-style:none;display:flex;gap:8px;opacity:0}
+.route__traits li{width:34px;height:2px;background:rgba(var(--texte-rgb),.25);overflow:hidden;position:relative}
+.route__traits li::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:left}
+/* mobile : en portrait plein écran, une photo de véhicule 16:9 ne montre qu'une roue → bande de 50vh fondue */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .route{height:460vh;margin-top:-100vh}
+  .scene{top:24vh;bottom:auto;height:50vh}
+  .route__voile{background:linear-gradient(180deg,var(--fond) 24%,rgba(var(--fond-rgb),0) 32%,rgba(var(--fond-rgb),0) 66%,var(--fond) 74%)}
+  .route__kicker{top:11vh;left:22px}
+  .route__textes{left:22px;right:22px;bottom:6vh;height:auto}
+  .rt__mot{font-size:46px}
+  .rt p{font-size:16px}
+  .route__traits{left:auto;right:22px;top:12vh;bottom:auto}
+}
+/* ===== SECTION route : fin ===== */
+
+
+/* ===== SECTION interieur : début ===== */
+/* Intérieur : on entre (l'image recule depuis le pare-brise), le texte arrive, puis deux vues montent */
+.interieur{position:relative;height:300vh;background:var(--fond)}
+.interieur__stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.interieur__fond{position:absolute;inset:0}
+.interieur__fond img{width:100%;height:100%;object-fit:cover;transform:scale(1.3);transform-origin:52% 46%}
+.interieur__voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--fond-rgb),.82) 0,rgba(var(--fond-rgb),.35) 36%,rgba(var(--fond-rgb),0) 60%),linear-gradient(0deg,rgba(var(--fond-rgb),.7) 0,rgba(var(--fond-rgb),0) 35%);opacity:.5}
+.interieur__txt{position:absolute;left:var(--pad);bottom:clamp(60px,12vh,130px);max-width:min(470px,36vw)}
+.interieur__txt>*{opacity:0;transform:translateY(22px)}
+.interieur__cartes{position:absolute;right:var(--pad);bottom:clamp(60px,12vh,130px);display:flex;gap:clamp(14px,1.6vw,24px);width:min(52vw,820px)}
+.carte-i{flex:1;opacity:0;transform:translateY(60px)}
+.carte-i__img{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--filet)}
+.carte-i__img img{width:100%;height:100%;object-fit:cover}
+.carte-i figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--doux)}
+.carte-i figcaption b{display:block;font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--texte);margin-bottom:6px}
+/* mobile : empilé, sans scène collante ni animation */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .interieur{height:auto}
+  .interieur__stage{position:relative;height:auto;display:flex;flex-direction:column;padding:100px 22px 50px}
+  .interieur__txt{order:-1;position:relative;left:auto;bottom:auto;max-width:none}
+  .interieur__fond{position:relative;inset:auto;aspect-ratio:4/3;overflow:hidden;margin-top:30px}
+  .interieur__fond img{transform:none}
+  .interieur__voile{display:none}
+  .interieur__cartes{position:relative;right:auto;bottom:auto;width:auto;margin-top:18px}
+  .carte-i,.interieur__txt>*{opacity:1;transform:none}
+}
+/* ===== SECTION interieur : fin ===== */
+
+
+/* ===== SECTION versions : début ===== */
+/* Versions : comparatif typographique (aucune photo produit), bascule en pilule, chiffres qui glissent */
+.versions{position:relative;min-height:100vh;display:flex;align-items:center;padding:clamp(110px,15vh,170px) var(--pad);background:var(--fond);overflow:hidden}
+.versions__fond{position:absolute;inset:0 0 0 38%;opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.versions__fond img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.versions__in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,120px);align-items:center}
+.bascule{position:relative;display:inline-flex;margin-top:36px;border:1px solid rgba(var(--texte-rgb),.2);border-radius:999px;padding:4px}
+.bascule button{position:relative;z-index:1;height:46px;padding:0 22px;border-radius:999px;font-size:14px;color:var(--texte2);transition:color .35s var(--ease)}
+.bascule button[aria-selected=true]{color:var(--fond)}
+.bascule__curseur{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--texte);transition:transform .5s cubic-bezier(.3,.8,.2,1),width .5s cubic-bezier(.3,.8,.2,1)}
+.versions__desc{margin-top:22px;color:var(--doux);font-size:16px;line-height:1.5;min-height:1.5em;transition:opacity .3s}
+.specs div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(14px,2.2vh,24px) 0;border-top:1px solid var(--filet)}
+.specs div:last-child{border-bottom:1px solid var(--filet)}
+.specs dt{font-size:14px;color:var(--texte2);letter-spacing:.02em}
+.specs dd{display:flex;align-items:baseline;gap:10px;font-weight:200;font-stretch:112%;font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.specs dd small{font-size:14px;letter-spacing:.06em;color:var(--accent);font-weight:400}
+.versions__pied{grid-column:1 / -1;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.versions__note{font-size:13px;color:var(--texte3)}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .versions__in{grid-template-columns:1fr}
+  .versions__fond{inset:0;opacity:.14}
+  .bascule button{padding:0 14px;font-size:13px}
+  .specs dd{font-size:44px}
+}
+/* ===== SECTION versions : fin ===== */
+
+
+/* ===== SECTION essai : début ===== */
+/* Essai : vrai formulaire en 3 blocs numérotés + récapitulatif collant à gauche */
+.essai{position:relative;padding:clamp(110px,15vh,170px) var(--pad) clamp(90px,12vh,140px);background:var(--fond);border-top:1px solid rgba(var(--texte-rgb),.06)}
+.essai__grille{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,6vw,110px);max-width:1440px;margin:0 auto}
+.essai__col{position:sticky;top:110px;align-self:start}
+.recap{margin-top:40px;border:1px solid var(--filet)}
+.recap__img{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--filet)}
+.recap__img img{width:100%;height:100%;object-fit:cover;transition:opacity .3s var(--ease)}
+.recap dl{padding:6px 22px 10px}
+.recap dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid rgba(var(--texte-rgb),.08);font-size:14px}
+.recap dl div:first-child{border-top:0}
+.recap dt{color:var(--texte2)}
+.recap dd{text-align:right;color:var(--texte)}
+
+.fo{display:flex;flex-direction:column;gap:clamp(34px,5vh,52px)}
+.fo__bloc{border:0;min-width:0}
+.fo__bloc legend{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-stretch:112%;color:var(--texte);margin-bottom:20px;padding:0}
+.fo__bloc legend b{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid rgba(var(--texte-rgb),.3);border-radius:50%;font-size:11px;letter-spacing:0;font-weight:400}
+.fo__ligne{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fo__ligne+.fo__ligne,.fo__ligne+.champ,.champ+.case-a-cocher,.fo__ligne+.case-a-cocher{margin-top:16px}
+
+.champ{position:relative;display:flex;flex-direction:column}
+.champ label,.champ__lib{font-size:12px;color:var(--texte2);margin-bottom:8px;letter-spacing:.02em}
+.champ label em{font-style:normal;color:var(--texte3)}
+.champ input,.champ select{height:56px;width:100%;font:inherit;font-size:16px;color:var(--texte);background:var(--champ-fond);border:1px solid rgba(var(--texte-rgb),.16);border-radius:3px;padding:0 16px;outline:none;transition:border-color .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);color-scheme:var(--schema)}
+.champ select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:44px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--texte2) 50%),linear-gradient(135deg,var(--texte2) 50%,transparent 50%);background-position:calc(100% - 22px) 25px,calc(100% - 17px) 25px;background-size:5px 5px;background-repeat:no-repeat}
+.champ select option{color:#111;background:#fff}
+.champ input::placeholder{color:var(--texte3)}
+.champ input:hover,.champ select:hover{border-color:rgba(var(--texte-rgb),.3)}
+/* focus : trait d'accent de 3 px à gauche */
+.champ input:focus,.champ select:focus{border-color:var(--texte);background-color:var(--champ-fond-focus);box-shadow:inset 3px 0 0 var(--accent)}
+.champ__err{display:none;margin-top:8px;font-size:12.5px;color:var(--erreur)}
+.champ.err input,.champ.err select{border-color:var(--erreur)}
+.champ.err .champ__err,.fo__bloc.err-case .champ__err--case{display:block}
+
+/* cartes de version : sans photo, coche ronde en accent */
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choix__carte{position:relative;display:flex;flex-direction:column;border:1px solid rgba(var(--texte-rgb),.16);border-radius:3px;cursor:pointer;overflow:hidden;background:var(--carte-fond);transition:border-color .3s var(--ease),background .3s var(--ease)}
+.choix__carte:hover{border-color:rgba(var(--texte-rgb),.34)}
+.choix__carte input{position:absolute;opacity:0;pointer-events:none}
+.choix__t{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px}
+.choix__t strong{font-weight:400;font-size:17px;font-stretch:108%}
+.choix__t small{font-size:13px;color:var(--texte2);font-variant-numeric:tabular-nums}
+.choix__coche{position:absolute;right:14px;bottom:20px;width:20px;height:20px;border:1px solid rgba(var(--texte-rgb),.35);border-radius:50%;transition:border-color .3s,background .3s}
+.choix__carte:has(input:checked){border-color:var(--texte);background:var(--carte-fond-on)}
+.choix__carte:has(input:checked) .choix__coche{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 4px,transparent 5px)}
+.choix__carte:has(input:focus-visible){outline:1px solid var(--texte);outline-offset:3px}
+
+/* créneaux en pastilles */
+.champ--libre{margin-top:16px}
+.pastilles{display:flex;flex-wrap:wrap;gap:10px}
+.pastilles label{position:relative;cursor:pointer}
+.pastilles input{position:absolute;opacity:0;pointer-events:none}
+.pastilles span{display:inline-flex;align-items:center;height:46px;padding:0 20px;border:1px solid rgba(var(--texte-rgb),.16);border-radius:999px;font-size:15px;font-variant-numeric:tabular-nums;transition:border-color .25s,background .25s,color .25s}
+.pastilles label:hover span{border-color:rgba(var(--texte-rgb),.36)}
+.pastilles input:checked+span{background:var(--texte);color:var(--fond);border-color:var(--texte)}
+.pastilles input:focus-visible+span{outline:1px solid var(--texte);outline-offset:3px}
+.champ.err .pastilles span{border-color:var(--erreur)}
+
+/* consentement */
+.case-a-cocher{display:flex;align-items:flex-start;gap:14px;cursor:pointer;font-size:14.5px;line-height:1.5;color:var(--doux)}
+.case-a-cocher input{position:absolute;opacity:0;pointer-events:none}
+.case-a-cocher__b{flex:none;width:20px;height:20px;margin-top:1px;border:1px solid rgba(var(--texte-rgb),.35);border-radius:3px;position:relative;transition:background .2s,border-color .2s}
+.case-a-cocher input:checked+.case-a-cocher__b{background:var(--texte);border-color:var(--texte)}
+.case-a-cocher input:checked+.case-a-cocher__b::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--fond);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.case-a-cocher input:focus-visible+.case-a-cocher__b{outline:1px solid var(--texte);outline-offset:3px}
+.fo__bloc.err-case .case-a-cocher__b{border-color:var(--erreur)}
+
+.fo__pied{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--filet)}
+.fo__pied .envoyer{margin-top:0;height:56px;padding:0 30px;background:var(--envoyer-fond);color:var(--envoyer-texte);border-color:var(--envoyer-fond)}
+.fo__pied .envoyer:hover{color:var(--envoyer-texte)}
+.fo__note{font-size:13px;color:var(--texte3)}
+.fo__pied .envoyer[disabled]{opacity:.6;cursor:progress}
+/* état de l'envoi (messagerie qui s'ouvre, erreur) : texte seul ; erreur marquée d'un trait */
+.fo__etat{margin-top:-18px;font-size:14.5px;line-height:1.5;color:var(--doux)}
+.fo__etat[data-sorte="erreur"]{color:var(--texte);padding-left:12px;box-shadow:inset 2px 0 0 var(--erreur)}
+.fo__etat a{color:var(--texte);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* accusé de réception */
+.essai .recu{border:1px solid rgba(var(--texte-rgb),.22);padding:clamp(26px,4vw,48px);min-width:0;max-width:none}
+.recu__t{margin-top:22px;font-weight:200;font-size:clamp(24px,2.4vw,38px);line-height:1.25;letter-spacing:-.01em;text-wrap:pretty}
+.recu__ref{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--texte2);font-variant-numeric:tabular-nums}
+.recu__n{margin-top:12px;color:var(--texte2);font-size:14px}
+.recu__retour{margin-top:30px}
+.recu:focus{outline:none}
+/* mobile : une colonne, récapitulatif réduit à l'image */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .essai__grille,.fo__ligne{grid-template-columns:1fr}
+  .essai__col{position:relative;top:auto}
+  .recap dl{display:none}
+}
+/* ===== SECTION essai : fin ===== */

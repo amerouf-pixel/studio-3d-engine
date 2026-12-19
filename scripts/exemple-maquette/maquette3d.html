@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- GABARIT de maquette 3D paramétrique d'un produit (three.js), volontairement simple : un corps arrondi, une face
+     avant encadrée d'un filet poli, une commande ronde sur le dessus et UNE PIÈCE MOBILE (une anse qui pivote).
+     À copier dans <projet>/work/previz/maquette3d.html, puis à redessiner pour le produit : remplacer les cotes de DIM
+     (en millimètres), les fonctions de pièces (section « le produit ») et les matières (MAT, FINISH). Garder les
+     crochets window.* en bas de page : tools/produit_previz.mjs les appelle avec une liste de vues (modèle : vues.json)
+     pour la planche de design, la prévisualisation des plans, les guides de géométrie et les masques exacts des images
+     clés. three.js est lu dans <projet>/tools/node_modules. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gabarit — maquette 3D de volumes d’un produit (prévisualisation)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../tools/node_modules/three/build/three.module.js","three/addons/":"../../tools/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+/* Repère : millimètres, sol en y = 0, avant du produit vers +z, côté +x vers la droite de l'image dans la vue de face
+   (vérifier sur un rendu de quel côté apparaît une pièce avant d'écrire « droite » ou « gauche » dans un prompt).
+   Sert à 3 choses : la planche de design, la prévisualisation des plans du film, puis les guides de géométrie exacts
+   (silhouette + masque) pour les images clés. Toutes les cotes sont dans DIM : on les mesure ensuite sur chaque image
+   clé (rapports pièce mobile / corps, diamètre de la commande, comptages). */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+/* ---------- À REMPLACER : cotes du produit (mm) ---------- */
+const DIM = {
+  body: { w: 200, h: 110, d: 90, r: 30, y0: 4 },             // corps : largeur (x), hauteur (y), profondeur (z), rayon des arrondis, garde au sol
+  face: { w: 150, h: 70, inset: 1.2, line: 0.8 },             // face avant : panneau sombre encadré d'un filet poli (détail signature)
+  knob: { r: 13, h: 5, x: 55 },                               // commande ronde sur le dessus (rayon, hauteur, position x)
+  foot: { w: 150, h: 4, d: 10, z: 28 },                       // deux patins sous le corps
+  handle: { hinge: [0, 76, -14], len: 70, w: 8, t: 6, open: 0, closed: -148 },   // pièce mobile : anse qui pivote autour de l'axe x (angles en degrés)
+};
+window.DIM = DIM;
+
+RectAreaLightUniformsLib.init();
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+/* ---------- environnement studio pour les reflets (vide noir + bandes lumineuses) ---------- */
+function studioEnv() {
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x000000);
+  const em = (w, h, int, pos, rot) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(int, int, int), side: THREE.DoubleSide })); m.position.set(...pos); m.rotation.set(...rot); s.add(m); };
+  em(8, 4, 2.6, [0, 4.2, 0.4], [Math.PI / 2, 0, 0]);            // grande boîte à lumière au plafond
+  em(2.6, 3.2, 1.1, [-5.2, 2.0, 1.2], [0, Math.PI / 2.4, 0]);    // panneaux latéraux doux
+  em(2.6, 3.2, 1.1, [5.2, 2.0, 1.2], [0, -Math.PI / 2.4, 0]);
+  em(0.35, 3.2, 6.0, [-4.5, 1.6, -2.4], [0, Math.PI / 3, 0]);    // bande de contre-jour gauche
+  em(0.35, 3.2, 6.0, [4.5, 1.6, -2.4], [0, -Math.PI / 3, 0]);    // bande de contre-jour droite
+  em(3.0, 0.5, 1.2, [0, 0.9, 5.5], [0, Math.PI, 0]);             // faible face avant
+  const pm = new THREE.PMREMGenerator(renderer);
+  return pm.fromScene(s, 0.02).texture;
+}
+scene.environment = studioEnv();
+scene.environmentIntensity = 1.25;
+
+/* ---------- À REMPLACER : matières ---------- */
+const MAT = {
+  body: new THREE.MeshPhysicalMaterial({ color: 0x2b2d31, metalness: 0.75, roughness: 0.42 }),   // matière principale (teinte de la finition)
+  polish: new THREE.MeshPhysicalMaterial({ color: 0xeef1f4, metalness: 1, roughness: 0.16 }),    // filets et bagues polis (détail signature)
+  face: new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, metalness: 0.2, roughness: 0.6 }),     // panneau sombre de la face avant
+  dark: new THREE.MeshPhysicalMaterial({ color: 0x141518, metalness: 0.6, roughness: 0.5 }),     // pièces sombres (patins, commande)
+  led: new THREE.MeshBasicMaterial({ color: 0xffffff }),                                         // témoin lumineux
+};
+// finitions : clés libres, reprises dans vues.json (« finish ») et dans la section Finitions du site
+const FINISH = {
+  graphite: { body: 0x2b2d31, metal: 0.75, rough: 0.42 },
+  argent: { body: 0xc4c8cd, metal: 0.85, rough: 0.36 },
+  ardoise: { body: 0x2c4058, metal: 0.7, rough: 0.42 },
+};
+window.setFinish = (k) => { const f = FINISH[k]; MAT.body.color.setHex(f.body); MAT.body.metalness = f.metal; MAT.body.roughness = f.rough; };
+
+/* ---------- À REMPLACER : le produit (une fonction ou un bloc par pièce) ---------- */
+const produit = new THREE.Group(); scene.add(produit);
+const meshes = [];
+// add(mesh, parent, piece) : piece = true pour les pièces rendues seules avec renderView({ only: 'pieces' }) (masque des pièces fines ou mobiles)
+const add = (m, parent = produit, piece = false) => { m.castShadow = true; m.receiveShadow = true; m.userData.piece = piece; parent.add(m); meshes.push(m); return m; };
+const B = DIM.body, yC = B.y0 + B.h / 2;
+
+// corps arrondi
+add(new THREE.Mesh(new RoundedBoxGeometry(B.w, B.h, B.d, 6, B.r), MAT.body)).position.set(0, yC, 0);
+
+// face avant : panneau sombre + filet poli tout autour (rectangle aux coins arrondis)
+{
+  const F = DIM.face, z = B.d / 2 + F.inset;
+  const sh = new THREE.Shape(), w = F.w / 2, h = F.h / 2, r = 14;
+  sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h);
+  sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
+  const p = add(new THREE.Mesh(new THREE.ShapeGeometry(sh, 16), MAT.face)); p.position.set(0, yC, z);
+  const pts = sh.getSpacedPoints(160).map((q) => new THREE.Vector3(q.x, q.y + yC, z + 0.2));
+  add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 240, F.line, 6, true), MAT.polish));
+}
+
+// commande ronde sur le dessus, bague polie et témoin lumineux
+{
+  const K = DIM.knob, yTop = B.y0 + B.h;
+  const k = add(new THREE.Mesh(new THREE.CylinderGeometry(K.r, K.r, K.h, 48), MAT.dark)); k.position.set(K.x, yTop + K.h / 2, 0);
+  const ring = add(new THREE.Mesh(new THREE.TorusGeometry(K.r, 0.7, 8, 48), MAT.polish)); ring.rotation.x = Math.PI / 2; ring.position.set(K.x, yTop + K.h, 0);
+  const led = add(new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 1, 24), MAT.led)); led.position.set(K.x - K.r - 9, yTop + 0.3, 0);
+}
+
+// deux patins sous le corps
+for (const s of [-1, 1]) { const f = add(new THREE.Mesh(new RoundedBoxGeometry(DIM.foot.w, DIM.foot.h, DIM.foot.d, 2, 1.5), MAT.dark)); f.position.set(0, DIM.foot.h / 2, s * DIM.foot.z); }
+
+// pièce mobile : anse (deux montants + barre) qui pivote autour de l'axe x passant par ses deux charnières
+const H = DIM.handle, xa = B.w / 2 + H.t / 2 + 1;
+const anse = new THREE.Group(); anse.position.set(...H.hinge); produit.add(anse);
+for (const s of [-1, 1]) {
+  const montant = add(new THREE.Mesh(new RoundedBoxGeometry(H.t, H.len + H.w, H.w * 1.6, 2, 2), MAT.body), anse, true); montant.position.set(s * xa, H.len / 2, 0);
+  const charn = add(new THREE.Mesh(new THREE.CylinderGeometry(H.w, H.w, H.t + 1, 32), MAT.body), anse, true); charn.rotation.z = Math.PI / 2; charn.position.set(s * xa, 0, 0);
+  const bague = add(new THREE.Mesh(new THREE.TorusGeometry(H.w, 0.5, 8, 40), MAT.polish), anse, true); bague.rotation.y = Math.PI / 2; bague.position.set(s * (xa + H.t / 2 + 0.6), 0, 0);
+}
+add(new THREE.Mesh(new RoundedBoxGeometry(2 * xa + H.t, H.w, H.w * 1.6, 2, 3), MAT.body), anse, true).position.set(0, H.len, 0);
+
+// pose : f = 0 déployé, 1 rangé ; stagger = mouvement retardé puis plus rapide (images intermédiaires d'un plan)
+window.setFold = (f, stagger = false) => {
+  const ff = stagger ? Math.min(1, Math.max(0, f * 1.6 - 0.3)) : f;
+  anse.rotation.x = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(H.open, H.closed, ff));
+};
+setFold(0);
+
+/* ---------- sol noir laqué + lumières ---------- */
+const floorR = new Reflector(new THREE.PlaneGeometry(6000, 6000), { textureWidth: 1600, textureHeight: 900, color: 0x777777 });
+floorR.rotation.x = -Math.PI / 2; floorR.position.y = -0.05; scene.add(floorR);
+const fc = document.createElement('canvas'); fc.width = fc.height = 512; { const x = fc.getContext('2d'); const gr = x.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, 'rgba(0,0,0,0.78)'); gr.addColorStop(0.22, 'rgba(0,0,0,0.9)'); gr.addColorStop(0.5, 'rgba(0,0,0,1)'); x.fillStyle = gr; x.fillRect(0, 0, 512, 512); }
+const floorDim = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(fc), transparent: true, depthWrite: false }));
+floorDim.rotation.x = -Math.PI / 2; floorDim.position.y = 0.05; scene.add(floorDim);
+const floorShadow = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.55 })); floorShadow.rotation.x = -Math.PI / 2; floorShadow.position.y = 0.1; floorShadow.receiveShadow = true; scene.add(floorShadow);
+
+const lights = new THREE.Group(); scene.add(lights);
+const top = new THREE.RectAreaLight(0xffffff, 16, 1000, 520); top.position.set(0, 700, 40); top.lookAt(0, 0, 0); lights.add(top);
+const rimL = new THREE.RectAreaLight(0xffffff, 30, 70, 600); rimL.position.set(-620, 260, -420); rimL.lookAt(0, 60, 0); lights.add(rimL);
+const rimR = new THREE.RectAreaLight(0xffffff, 30, 70, 600); rimR.position.set(620, 260, -420); rimR.lookAt(0, 60, 0); lights.add(rimR);
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-300, 600, 400); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -400, right: 400, top: 400, bottom: -400, near: 10, far: 2000 }); lights.add(key);
+scene.add(new THREE.AmbientLight(0xffffff, 0.04));
+
+/* ---------- rendus (ne pas changer l'interface : produit_previz.mjs l'appelle) ---------- */
+const cam = new THREE.PerspectiveCamera(30, 16 / 9, 5, 20000);
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 20000);
+let lastCam = cam;
+const maskMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const lineMat = new THREE.LineBasicMaterial({ color: 0xd8dde2 });
+let lineGroup = null;
+function lines(on) {
+  if (on && !lineGroup) {
+    lineGroup = new THREE.Group(); scene.add(lineGroup);
+    produit.updateMatrixWorld(true);
+    meshes.forEach((m) => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), lineMat); e.applyMatrix4(m.matrixWorld); lineGroup.add(e); });
+  }
+  if (!on && lineGroup) { scene.remove(lineGroup); lineGroup = null; }
+}
+/* v = { w, h, yaw, pitch, dist, target:[x,y,z], fov, fold, ortho:{size}, mode:'beauty'|'mask'|'lines'|'clay', exposure, finish, stagger, roll, reflect, floor, only:'pieces' } */
+window.renderView = (v) => {
+  const w = v.w || 1600, h = v.h || 900;
+  renderer.setSize(w, h, false);
+  setFold(v.fold ?? 0, !!v.stagger);
+  if (v.finish) setFinish(v.finish);
+  const t = new THREE.Vector3(...(v.target || [0, 60, 0]));
+  const yaw = THREE.MathUtils.degToRad(v.yaw ?? -35), pitch = THREE.MathUtils.degToRad(v.pitch ?? 18), d = v.dist ?? 700;
+  const pos = new THREE.Vector3(t.x + d * Math.cos(pitch) * Math.sin(yaw), t.y + d * Math.sin(pitch), t.z + d * Math.cos(pitch) * Math.cos(yaw));
+  let c = cam;
+  if (v.ortho) { c = ortho; const s = v.ortho.size; ortho.left = -s * w / h / 2; ortho.right = s * w / h / 2; ortho.top = s / 2; ortho.bottom = -s / 2; }
+  else { cam.fov = v.fov || 30; cam.aspect = w / h; }
+  c.position.copy(pos); c.up.set(0, 1, 0);
+  if (Math.abs(v.pitch) >= 89.9) c.up.set(0, 0, 1);    // vue du dessus : avant du produit vers le haut de l'image
+  c.lookAt(t); if (v.roll) c.rotateZ(THREE.MathUtils.degToRad(v.roll)); c.updateProjectionMatrix(); lastCam = c;
+  const mode = v.mode || 'beauty';
+  produit.scale.y = v.reflect ? -1 : 1;   // reflet au sol : silhouette miroir sous le plan y = 0
+  renderer.toneMappingExposure = v.exposure ?? 1.0;
+  const showFloor = mode === 'beauty' && v.floor !== false;
+  floorR.visible = showFloor; floorDim.visible = showFloor; floorShadow.visible = showFloor;
+  if (mode === 'mask') { scene.overrideMaterial = maskMat; scene.background = new THREE.Color(0x000000); lights.visible = false; }
+  else if (mode === 'clay') { scene.overrideMaterial = new THREE.MeshStandardMaterial({ color: 0x8a8d91, roughness: 0.7, metalness: 0 }); }
+  else if (mode === 'lines') { scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0x0b0c0e, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); lines(true); }
+  if (v.only === 'pieces') meshes.forEach((m) => { m.visible = !!m.userData.piece; });
+  renderer.render(scene, c);
+  meshes.forEach((m) => { m.visible = true; });
+  const url = renderer.domElement.toDataURL('image/png');
+  scene.overrideMaterial = null; lights.visible = true; lines(false); setFinish('graphite'); produit.scale.y = 1;
+  return url;
+};
+// projection de points du modèle en px de la dernière vue rendue (cotes de la planche technique, centres à mesurer)
+window.project = (pts) => pts.map((p) => { const q = new THREE.Vector3(...p).project(lastCam); return [(q.x + 1) / 2 * renderer.domElement.width, (1 - q.y) / 2 * renderer.domElement.height]; });
+// positions utiles en mm, pièce mobile déployée (à adapter : centres des pièces qui tournent, charnières, commandes…)
+window.points = () => {
+  setFold(0); produit.updateMatrixWorld(true);
+  const charnieres = [-1, 1].map((s) => { const p = new THREE.Vector3(s * xa, 0, 0); anse.localToWorld(p); return p.toArray(); });
+  return { charnieres, commande: [DIM.knob.x, B.y0 + B.h + DIM.knob.h, 0] };
+};
+window.bbox = (f) => { setFold(f); produit.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(produit); setFold(0); return [b.min.toArray(), b.max.toArray()]; };
+window.ready = true;
+</script>
+</body>
+</html>

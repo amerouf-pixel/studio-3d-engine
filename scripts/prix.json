@@ -1,0 +1,30 @@
+{
+  "_lisez_moi": "Grille de prix unique du skill (crédits Higgsfield, 1 image ou 1 prise). Lue par devis.py. Le prix exact est confirmé avec l'estimateur Higgsfield avant la validation 2 ; si un prix a changé, corriger ce fichier, jamais les documents.",
+  "verifie_le": "2026-12-15",
+  "source": "estimateur de prix Higgsfield",
+  "unite": "crédits",
+  "images": {
+    "nano_banana_3": {
+      "_reglages": "images du studio d'un produit : aspect_ratio 16:9, thinking_level high",
+      "4k": 2,
+      "2k": 0.75
+    },
+    "gpt_image_2_6": {
+      "_reglages": "quality high, aspect_ratio 16:9 (ou le format de la photo)",
+      "4k": 3.25,
+      "2k": 2
+    },
+    "upscale_image": {
+      "_reglages": "agrandissement d'un recadrage, resolution 4k",
+      "4k": 2
+    }
+  },
+  "videos": {
+    "kling4_0": {
+      "_reglages": "image-to-video, 1080p, 16:9, image de début + image de fin ; prix d'une prise selon la durée en secondes",
+      "5": 18.75,
+      "6": 22.5,
+      "8": 30
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Films du site (film.mp4 et film-mobile.mp4) à produire pour chaque produit : voir ../../README.md.

@@ -1,0 +1,20 @@
+{
+  "titre": "Produit inventé, film en 7 plans — budget de référence (formule complète)",
+  "images": [
+    {"modele": "nano_banana_3", "resolution": "4k", "nombre": 2, "note": "image maîtresse, 2 essais"},
+    {"modele": "nano_banana_3", "resolution": "4k", "nombre": 12, "note": "6 vues de fin de plan, 2 essais chacune"},
+    {"modele": "nano_banana_3", "resolution": "4k", "nombre": 3, "note": "finitions : 1 vue + 2 recolorations"},
+    {"modele": "gpt_image_2_6", "resolution": "2k", "nombre": 8, "note": "photos de vie"},
+    {"modele": "gpt_image_2_6", "resolution": "2k", "nombre": 4, "note": "images « prises par le produit »"}
+  ],
+  "videos": [
+    {"nom": "P1 révélation", "duree": 5, "prises": 2},
+    {"nom": "P2 pièce mobile (déploiement)", "duree": 5, "prises": 2},
+    {"nom": "P3 gros plan 1", "duree": 5, "prises": 2},
+    {"nom": "P4 gros plan 2", "duree": 5, "prises": 2},
+    {"nom": "P5 gros plan 3", "duree": 5, "prises": 2},
+    {"nom": "P6 trois-quarts arrière", "duree": 5, "prises": 2},
+    {"nom": "P7 montée, vue du dessus", "duree": 5, "prises": 2},
+    {"nom": "Reprise de P2", "duree": 5, "prises": 2, "note": "pièces fines qui se déploient"}
+  ]
+}

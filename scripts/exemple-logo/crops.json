@@ -1,0 +1,33 @@
+{
+ "_note": "Exemple de recadrages des gros plans (px sur les vues 4K 3840×2160), boîtes en 16:9.",
+ "C2": {
+  "src": "C",
+  "box": [
+   1480,
+   150,
+   3080,
+   1050
+  ],
+  "note": "gros plan barre haute + bout de barre (zoom x2,4)"
+ },
+ "D2": {
+  "src": "D",
+  "box": [
+   986,
+   712,
+   2266,
+   1432
+  ],
+  "note": "gros plan jonction damier (zoom x3)"
+ },
+ "G2": {
+  "src": "G",
+  "box": [
+   984,
+   155,
+   2424,
+   965
+  ],
+  "note": "gros plan grand arrondi extérieur (zoom x2,67)"
+ }
+}

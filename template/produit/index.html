@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<!-- Option « site clair » : écrire <html lang="fr" data-theme="clair"> (tout le site en clair, film compris : le film est
+     alors tourné dans un studio blanc ou gris clair). Sans l'attribut : site sombre (studio noir). Voir README.md.
+     Repères de sections : chaque section est encadrée par « SECTION nom : début » / « SECTION nom : fin », avec les
+     mêmes repères dans assets/css/site.css et assets/js/site.js (tableau des dépendances dans README.md). « commun »
+     apparaît deux fois ici : en-tête en haut, pied de page et scripts en bas. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Produit — Accroche du produit en quelques mots</title>
+<meta name="description" content="Description du produit en 150 caractères environ : ce qu'il est, pour qui, et ses trois chiffres clés. Maquette, textes provisoires.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227.5%22 fill=%22none%22 stroke=%22%23f5f5f7%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=14">
+</head>
+<body>
+<!-- ===== SECTION commun : début ===== -->
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<header class="gnav" id="gnav">
+  <a class="gnav__logo" href="#film" aria-label="Marque, retour au début">Marque</a>
+  <nav class="gnav__liens" aria-label="Navigation">
+    <a href="#film">Produit</a><a href="#chiffres">Chiffres</a><a href="#images">Images</a><a href="#finitions">Finitions</a><a href="#comparer">Comparer</a>
+  </nav>
+  <a class="pastille" href="#acheter">Acheter</a>
+</header>
+<!-- ===== SECTION commun : fin ===== -->
+
+<main>
+  <!-- ===== SECTION film : début ===== -->
+  <!-- FILM : un seul plan épinglé. Maquette sans vidéo : les 8 images clés se succèdent au défilement ;
+       le film Kling 4.0 (7 plans) prendra leur place dans .plateau (même cadre, mêmes images de raccord).
+       La transition finale (mot géant, 4 chiffres, départ du produit) fait partie de cette section. -->
+  <section class="film" id="film" aria-label="Le produit en studio">
+    <div class="scene" id="scene">
+      <div class="plateau" id="plateau">
+        <div class="cadre" id="cadre">
+          <img class="k" src="assets/img/affiche.webp" alt="" data-k="0">
+          <img class="k" src="assets/img/k1.webp" alt="Produit, plan 1 : ce que montre l'image (angle, détail)" data-k="1">
+          <img class="k" src="assets/img/k2.webp" alt="Produit, plan 2 : ce que montre l'image (angle, détail)" data-k="2" loading="lazy">
+          <img class="k" src="assets/img/k3.webp" alt="Produit, plan 3 : ce que montre l'image (angle, détail)" data-k="3" loading="lazy">
+          <img class="k" src="assets/img/k4.webp" alt="Produit, plan 4 : ce que montre l'image (angle, détail)" data-k="4" loading="lazy">
+          <img class="k" src="assets/img/k5.webp" alt="Produit, plan 5 : ce que montre l'image (angle, détail)" data-k="5" loading="lazy">
+          <img class="k" src="assets/img/k6.webp" alt="Produit, plan 6 : ce que montre l'image (angle, détail)" data-k="6" loading="lazy">
+          <img class="k" src="assets/img/k7.webp" alt="Produit, plan 7 : vue du dessus" data-k="7" loading="lazy">
+          <video id="v" muted playsinline preload="auto" aria-hidden="true"></video>
+        </div>
+      </div>
+
+      <!-- mot géant de la transition : sa taille suit le nombre de lettres (variable --lettres posée par site.js) -->
+      <div class="mot" id="mot" aria-hidden="true">PRODUIT</div>
+
+      <!-- vue du dessus détourée : reste seule quand le studio s'efface, puis part (ici : pièces qui tournent, montée vers la caméra) -->
+      <div class="plateau plateau--net" id="net" aria-hidden="true">
+        <div class="depart" id="depart">
+          <img class="net__a" id="netA" src="assets/img/c7.webp" alt="" loading="lazy">
+          <img class="net__b" id="netB" src="assets/img/c7-sans.webp?v=2" alt="" loading="lazy">
+          <i class="disque" style="--x:39.19%;--y:31.36%;--d:17.6%"></i>
+          <i class="disque" style="--x:60.81%;--y:31.36%;--d:17.6%"></i>
+          <i class="disque" style="--x:38.88%;--y:71.02%;--d:17.2%"></i>
+          <i class="disque" style="--x:61.13%;--y:71.02%;--d:17.2%"></i>
+          <img class="piece" src="assets/img/piece-0.webp?v=2" alt="" style="--x:39.167%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-0.webp?v=2" alt="" style="--x:39.167%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-0.webp?v=2" alt="" style="--x:39.167%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-0.webp?v=2" alt="" style="--x:39.167%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-1.webp?v=2" alt="" style="--x:60.833%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-1.webp?v=2" alt="" style="--x:60.833%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-1.webp?v=2" alt="" style="--x:60.833%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-1.webp?v=2" alt="" style="--x:60.833%;--y:31.389%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-2.webp?v=2" alt="" style="--x:38.854%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-2.webp?v=2" alt="" style="--x:38.854%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-2.webp?v=2" alt="" style="--x:38.854%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-2.webp?v=2" alt="" style="--x:38.854%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-3.webp?v=2" alt="" style="--x:61.146%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-3.webp?v=2" alt="" style="--x:61.146%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-3.webp?v=2" alt="" style="--x:61.146%;--y:71.019%;--d:18.75%">
+          <img class="piece" src="assets/img/piece-3.webp?v=2" alt="" style="--x:61.146%;--y:71.019%;--d:18.75%">
+        </div>
+      </div>
+
+      <div class="ombre" id="ombre" aria-hidden="true"></div>
+      <!-- nom d'ouverture en tracés (tools/objet_contour_svg.py, Inter opsz=32,wght=600, approche -0.015) -->
+      <div class="intro" id="intro"><svg class="intro__svg" viewBox="-20 -20 6599 1530" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M124 1490V0H693Q857 0 976.5 58.0Q1096 116 1160.5 223.0Q1225 330 1225 476Q1225 623 1159.0 730.0Q1093 837 972.5 895.5Q852 954 688 954H388V1490ZM388 728H678Q767 728 831.5 697.5Q896 667 930.5 610.5Q965 554 965 476Q965 398 930.5 342.5Q896 287 831.5 256.5Q767 226 678 226H388Z"/><path d="M1360.8805859375 1490.0V434.0H1604.237275390625V609.359619140625H1607.5173046875Q1636.5173046875 518.3599853515625 1698.797333984375 471.05987548828125Q1761.07736328125 423.759765625 1863.677216796875 423.759765625Q1888.83712890625 423.759765625 1909.7770703125 425.039794921875Q1930.71701171875 426.31982421875 1945.756806640625 427.599853515625V651.59765625Q1931.7969677734375 649.6776123046875 1897.8971875 646.7975463867188Q1863.9974072265625 643.91748046875 1826.637421875 643.91748046875Q1767.19748046875 643.91748046875 1718.637421875 671.2774658203125Q1670.07736328125 698.637451171875 1641.8772900390625 753.6575317382812Q1613.677216796875 808.6776123046875 1613.677216796875 891.837890625V1490.0Z"/><path d="M2531.15912109375 1514.0Q2376.1594873046874 1514.0 2258.6397729492187 1444.5799560546875Q2141.12005859375 1375.159912109375 2075.6602197265624 1251.159912109375Q2010.200380859375 1127.159912109375 2010.200380859375 963.280029296875Q2010.200380859375 798.7601318359375 2075.6602197265624 674.3001098632812Q2141.12005859375 549.840087890625 2258.6397729492187 479.9200439453125Q2376.1594873046874 410.0 2531.15912109375 410.0Q2687.1587548828124 410.0 2804.178469238281 479.9200439453125Q2921.19818359375 549.840087890625 2986.6580224609374 674.3001098632812Q3052.117861328125 798.7601318359375 3052.117861328125 963.280029296875Q3052.117861328125 1127.159912109375 2986.6580224609374 1251.159912109375Q2921.19818359375 1375.159912109375 2804.178469238281 1444.5799560546875Q2687.1587548828124 1514.0 2531.15912109375 1514.0ZM2531.15912109375 1303.122314453125Q2612.4398828125 1303.122314453125 2671.9203515625 1262.0419921875Q2731.4008203125 1220.961669921875 2764.0010400390624 1144.421142578125Q2796.601259765625 1067.880615234375 2796.601259765625 963.280029296875Q2796.601259765625 857.0394287109375 2764.0010400390624 780.6788940429688Q2731.4008203125 704.318359375 2671.9203515625 662.5980224609375Q2612.4398828125 620.877685546875 2531.15912109375 620.877685546875Q2450.878359375 620.877685546875 2390.897890625 662.2780151367188Q2330.917421875 703.6783447265625 2298.3172021484374 780.35888671875Q2265.716982421875 857.0394287109375 2265.716982421875 963.280029296875Q2265.716982421875 1068.5206298828125 2298.3172021484374 1144.7411499023438Q2330.917421875 1220.961669921875 2390.577883300781 1262.0419921875Q2450.2383447265624 1303.122314453125 2531.15912109375 1303.122314453125Z"/><path d="M3603.76041015625 1511.43994140625Q3466.4004248046876 1511.43994140625 3363.26041015625 1442.2999267578125Q3260.1203955078126 1373.159912109375 3203.300388183594 1249.2999267578125Q3146.480380859375 1125.43994140625 3146.480380859375 961.280029296875Q3146.480380859375 798.6400146484375 3203.8403662109376 674.9600219726562Q3261.2003515625 551.280029296875 3364.1603735351564 481.9200439453125Q3467.1203955078126 412.56005859375 3602.32046875 412.56005859375Q3671.32046875 412.56005859375 3730.760593261719 431.340087890625Q3790.2007177734376 450.1201171875 3838.1408422851564 487.86016845703125Q3886.080966796875 525.6002197265625 3919.7209814453126 583.520263671875H3921.36099609375V0.0H4174.157626953125V1490.0H3925.36099609375V1328.56005859375H3923.7209814453126Q3890.7607763671876 1389.9200439453125 3842.1806372070314 1430.6400146484375Q3793.600498046875 1471.3599853515625 3733.360446777344 1491.3999633789062Q3673.1203955078126 1511.43994140625 3603.76041015625 1511.43994140625ZM3663.2390478515626 1300.4822998046875Q3745.759677734375 1300.4822998046875 3806.9601171875 1258.5020141601562Q3868.160556640625 1216.521728515625 3901.7607763671876 1140.1212158203125Q3935.36099609375 1063.720703125 3935.36099609375 961.280029296875Q3935.36099609375 858.1993408203125 3901.7607763671876 782.1588134765625Q3868.160556640625 706.1182861328125 3806.9601171875 664.1380004882812Q3745.759677734375 622.15771484375 3663.2390478515626 622.15771484375Q3585.558505859375 622.15771484375 3526.578037109375 661.5779418945312Q3467.597568359375 700.9981689453125 3434.797275390625 776.398681640625Q3401.996982421875 851.7991943359375 3401.996982421875 961.280029296875Q3401.996982421875 1070.120849609375 3434.797275390625 1145.88134765625Q3467.597568359375 1221.641845703125 3526.578037109375 1261.0620727539062Q3585.558505859375 1300.4822998046875 3663.2390478515626 1300.4822998046875Z"/><path d="M4743.12 1511Q4633.12 1511 4548.12 1463.5Q4463.12 1416 4415.12 1322.5Q4367.12 1229 4367.12 1094V434H4619.12V1054Q4619.12 1170 4675.62 1230.0Q4732.12 1290 4832.12 1290Q4899.12 1290 4951.12 1263.0Q5003.12 1236 5033.12 1178.5Q5063.12 1121 5063.12 1031V434H5316.12V1490H5068.12V1327Q5028.12 1393 4974.12 1437Q4881.12 1511 4743.12 1511Z"/><path d="M5509.0005859375 1490.0V434.0H5761.797216796875V1490.0ZM5635.038916015625 276.9580078125Q5570.47958984375 276.9580078125 5527.299963378906 235.62148290488767Q5484.120336914062 194.28495799727534 5484.120336914062 133.31794910318058Q5484.120336914062 72.2796630859375 5527.299963378906 31.25994873046875Q5570.47958984375 -9.759765625 5634.572896598149 -9.759765625Q5699.49538922991 -9.759765625 5742.726442173549 31.221378871372735Q5785.957495117187 72.20252336774547 5785.957495117187 133.78398178562975Q5785.957495117187 194.55859375 5742.662950110056 235.75830078125Q5699.368405102926 276.9580078125 5635.038916015625 276.9580078125Z"/><path d="M6511.679999999999 434V637H6296.679999999999V1187Q6296.679999999999 1243 6319.679999999999 1265.0Q6342.679999999999 1287 6403.679999999999 1287H6511.679999999999V1490H6359.679999999999Q6197.679999999999 1490 6120.679999999999 1424.5Q6043.679999999999 1359 6043.679999999999 1224V637H5859.679999999999V434H6043.679999999999V146H6296.679999999999V434Z"/></svg><p class="intro__sous">Ce qu'est le produit, en&nbsp;une phrase courte.</p></div>
+
+      <!-- 4 chiffres de la transition : data-n = valeur comptée, data-txt = valeur affichée telle quelle (ici les « 00 » provisoires) -->
+      <div class="chiffres" id="chiffresFilm">
+        <div class="chiffre h1"><b><span class="n" data-n="0" data-txt="00">00</span><sup>min</sup></b><span>Libellé du chiffre 1</span></div>
+        <div class="chiffre b1"><b><span class="n" data-n="0" data-txt="0,0">0,0</span><sup>unité</sup></b><span>Libellé du chiffre 2</span></div>
+        <div class="chiffre h2"><b><span class="n" data-n="0" data-txt="00">00</span><sup>%</sup></b><span>Libellé du chiffre 3</span></div>
+        <div class="chiffre b2"><b><span class="n" data-n="0" data-txt="000">000</span><sup>g</sup></b><span>Libellé du chiffre 4</span></div>
+      </div>
+
+      <nav class="chap" id="chap" aria-label="Chapitres du film">
+        <a href="#film" data-ch="0"><span>01</span>Chapitre 1</a>
+        <a href="#film" data-ch="1"><span>02</span>Chapitre 2</a>
+        <a href="#film" data-ch="2"><span>03</span>Chapitre 3</a>
+        <a href="#film" data-ch="3"><span>04</span>Chapitre 4</a>
+        <a href="#film" data-ch="4"><span>05</span>Chapitre 5</a>
+        <a href="#film" data-ch="5"><span>06</span>Chapitre 6</a>
+        <a href="#film" data-ch="6"><span>07</span>Chapitre 7</a>
+      </nav>
+      <div class="legende" id="legende" aria-live="polite"><div class="legende__n" id="legN"></div><p id="legT"></p></div>
+      <div class="indice" id="indice">Faire défiler</div>
+    </div>
+  </section>
+  <!-- ===== SECTION film : fin ===== -->
+
+  <!-- ===== SECTION terrain : début ===== -->
+  <!-- EN SITUATION : la suite du film racontée dans l'ordre d'un usage réel, en quatre moments ; la lumière avance avec
+       eux (lever du jour, matin, heure bleue, lendemain). Quatre scènes plein écran qui montent par le bas, un mot par
+       étape. Mécanique « Sur la route » de la variante véhicule. -->
+  <section class="terrain" id="terrain" aria-labelledby="teT">
+    <div class="terrain__scene">
+      <div class="sc" style="--pos:58% 55%;--posm:58% 55%"><img src="assets/img/terrain-montagne.webp" alt="Photo en situation 1 : le produit au premier moment d'usage (lieu, lumière)" loading="lazy"></div>
+      <div class="sc" style="--pos:22% 30%;--posm:20% 40%"><img src="assets/img/terrain-littoral.webp" alt="Photo en situation 2 : le produit en usage (lieu, lumière)" loading="lazy"></div>
+      <div class="sc" style="--pos:55% 35%;--posm:66% 35%"><img src="assets/img/terrain-ville.webp" alt="Photo en situation 3 : le produit en usage (lieu, lumière)" loading="lazy"></div>
+      <div class="sc" style="--pos:40% 50%;--posm:30% 50%"><img src="assets/img/terrain-main.webp" alt="Photo en situation 4 : le produit rangé ou tenu en main" loading="lazy"></div>
+      <div class="terrain__voile" aria-hidden="true"></div>
+      <div class="terrain__titre"><p class="terrain__sur">En situation</p><h2 id="teT">Titre de la section, en une phrase.</h2></div>
+      <div class="terrain__textes">
+        <article class="tt"><span class="tt__n">01 / 04</span><h3 class="tt__mot"><span>Étape 1</span></h3><p>Une phrase qui raconte ce moment d'usage, avec un détail concret et&nbsp;chiffré.</p></article>
+        <article class="tt"><span class="tt__n">02 / 04</span><h3 class="tt__mot"><span>Étape 2</span></h3><p>Une phrase qui raconte ce moment d'usage, avec un détail concret et&nbsp;chiffré.</p></article>
+        <article class="tt"><span class="tt__n">03 / 04</span><h3 class="tt__mot"><span>Étape 3</span></h3><p>Une phrase qui raconte ce moment d'usage, avec un détail concret et&nbsp;chiffré.</p></article>
+        <article class="tt"><span class="tt__n">04 / 04</span><h3 class="tt__mot"><span>Étape 4</span></h3><p>Une phrase qui raconte ce moment d'usage, avec un détail concret et&nbsp;chiffré.</p></article>
+      </div>
+      <ol class="terrain__traits" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    </div>
+  </section>
+  <!-- ===== SECTION terrain : fin ===== -->
+
+  <!-- ===== SECTION chiffres : début ===== -->
+  <!-- CHIFFRES : tuiles à 28 px sur un panneau (anthracite en sombre, gris clair en clair) -->
+  <section class="tu" id="chiffres" aria-labelledby="tuT">
+    <div class="tete"><h2 id="tuT">Le produit en chiffres.</h2></div>
+    <div class="panneau">
+      <div class="grille">
+        <article class="tuile t-cam"><img src="assets/img/t-detail-1.webp" alt="Gros plan du produit : détail 1" loading="lazy"><div class="t__txt"><p class="t__sur">Atout 1</p><p class="t__gros jaune">0,0</p><p>Une phrase qui explique ce chiffre et ce qu'il change pour l'utilisateur.</p></div></article>
+        <article class="tuile t-6k"><p class="t__sur">Atout 2</p><p class="t__gros">00</p><p>Une phrase courte qui donne le contexte du chiffre.</p></article>
+        <article class="tuile t-autonomie"><p class="t__sur">Atout 3</p><p class="t__gros">00<small>&nbsp;min</small></p><div class="pile" aria-hidden="true"><i id="pileNiv"></i></div><p>Une phrase courte.</p></article>
+        <article class="tuile t-led"><img src="assets/img/t-detail-2.webp" alt="Gros plan du produit : détail 2" loading="lazy"><div class="t__txt bas"><p>Une phrase sur le détail que montre la photo.</p></div></article>
+        <article class="tuile t-km"><p class="t__sur">Atout 4</p><p class="t__gros">00<small>&nbsp;unité</small></p><p>Une phrase courte qui donne le contexte du chiffre.</p></article>
+        <article class="tuile t-poids"><p class="t__sur">Atout 5</p><p class="t__gros">000<small>&nbsp;g</small></p><p>Une phrase courte.</p></article>
+        <article class="tuile t-cap"><img src="assets/img/t-detail-3.webp" alt="Gros plan du produit : détail 3" loading="lazy"><div class="t__txt"><p class="t__sur">Atout 6</p><p class="t__moyen">Un atout dit en quelques mots.</p><p>Une ou deux phrases qui expliquent comment il fonctionne et ce qu'il apporte.</p></div></article>
+        <article class="tuile t-taux"><p class="t__sur">Atout 7</p><p class="t__gros">00<small>&nbsp;%</small></p><p>Une phrase courte.</p></article>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SECTION chiffres : fin ===== -->
+
+  <!-- ===== SECTION images : début ===== -->
+  <!-- IMAGES : carrousel de quatre images liées au produit (ce qu'il produit, ce qu'il permet, où on le voit) -->
+  <section class="vu" id="images" aria-labelledby="vuT">
+    <div class="tete"><h2 id="vuT">Titre de la galerie.</h2><p>Une phrase qui présente les quatre images ci-dessous.</p></div>
+    <div class="vu__piste" id="vuPiste">
+      <figure class="vu__img on"><img src="assets/img/image-1.webp" alt="Image 1 : description de ce qu'elle montre" loading="lazy"><figcaption>Légende de l'image 1<span>Détail technique ou contexte</span></figcaption></figure>
+      <figure class="vu__img"><img src="assets/img/image-2.webp" alt="Image 2 : description de ce qu'elle montre" loading="lazy"><figcaption>Légende de l'image 2<span>Détail technique ou contexte</span></figcaption></figure>
+      <figure class="vu__img"><img src="assets/img/image-3.webp" alt="Image 3 : description de ce qu'elle montre" loading="lazy"><figcaption>Légende de l'image 3<span>Détail technique ou contexte</span></figcaption></figure>
+      <figure class="vu__img"><img src="assets/img/image-4.webp" alt="Image 4 : description de ce qu'elle montre" loading="lazy"><figcaption>Légende de l'image 4<span>Détail technique ou contexte</span></figcaption></figure>
+    </div>
+    <div class="vu__nav">
+      <ol class="vu__traits" id="vuTraits"><li class="on"><button aria-label="Image 1"></button></li><li><button aria-label="Image 2"></button></li><li><button aria-label="Image 3"></button></li><li><button aria-label="Image 4"></button></li></ol>
+      <div class="vu__fleches"><button class="vu__f" data-d="-1" aria-label="Image précédente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="vu__f" data-d="1" aria-label="Image suivante"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+    </div>
+  </section>
+  <!-- ===== SECTION images : fin ===== -->
+
+  <!-- ===== SECTION finitions : début ===== -->
+  <section class="fi" id="finitions" aria-labelledby="fiT">
+    <div class="tete"><h2 id="fiT">Trois finitions.</h2><p>Une phrase sur la matière, et sur ce qui reste identique d'une finition à l'autre.</p></div>
+    <div class="fi__vue">
+      <img class="on" src="assets/img/f-graphite.webp" alt="Produit, finition 1" data-f="graphite" loading="lazy">
+      <img src="assets/img/f-argent.webp" alt="Produit, finition 2" data-f="argent" loading="lazy">
+      <img src="assets/img/f-ardoise.webp" alt="Produit, finition 3" data-f="ardoise" loading="lazy">
+    </div>
+    <div class="fi__choix" role="radiogroup" aria-label="Finition">
+      <button role="radio" aria-checked="true" data-f="graphite" style="--c:#2c2e31" aria-label="Finition 1"></button>
+      <button role="radio" aria-checked="false" data-f="argent" style="--c:#c6c9cd" aria-label="Finition 2"></button>
+      <button role="radio" aria-checked="false" data-f="ardoise" style="--c:#2e3d4f" aria-label="Finition 3"></button>
+    </div>
+    <p class="fi__nom" id="fiNom">Finition 1</p>
+  </section>
+  <!-- ===== SECTION finitions : fin ===== -->
+
+  <!-- ===== SECTION comparer : début ===== -->
+  <!-- les deux fiches sont écrites par site.js (MODELES, clés = data-m des colonnes) -->
+  <section class="co" id="comparer" aria-labelledby="coT">
+    <div class="panneau panneau--co">
+      <h2 id="coT">Quel modèle pour vous&nbsp;?</h2>
+      <div class="co__cols">
+        <div class="co__col" data-m="produit"><div class="co__fiche"></div></div>
+        <div class="co__col" data-m="pro"><div class="co__fiche"></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SECTION comparer : fin ===== -->
+
+  <!-- ===== SECTION acheter : début ===== -->
+  <!-- ACHAT : le seul grand bouton de la page. Le site n'encaisse rien : la demande de commande part vraiment.
+       data-email = adresse qui reçoit les demandes (sans data-envoi, la messagerie de l'internaute s'ouvre avec un e-mail
+       prérempli) ; data-envoi="https://…" = envoi direct (service de formulaires ou fonction serveur ; data-format="json"
+       si le service attend du JSON). Boutique en ligne : remplacer le formulaire par un lien vers la boutique (README.md). -->
+  <section class="ac" id="acheter" aria-labelledby="acT">
+    <div class="ac__img"><img src="assets/img/achat.webp" alt="Produit : image de la section achat (une image du film)" loading="lazy"></div>
+    <div class="ac__txt">
+      <p class="ac__nom">Produit</p>
+      <h2 id="acT">Atout 1. Atout 2. Atout 3.</h2>
+      <p class="ac__prix">À partir de <b>0&nbsp;000&nbsp;€</b></p>
+      <form class="ac__form" id="acForm" data-email="contact@exemple.fr" data-objet="Demande de commande" novalidate>
+        <fieldset class="ac__modeles">
+          <legend>Modèle</legend>
+          <label><input type="radio" name="modele" value="Produit" checked><span>Produit</span></label>
+          <label><input type="radio" name="modele" value="Produit Pro"><span>Produit Pro</span></label>
+        </fieldset>
+        <div class="ac__ligne">
+          <label class="ac__champ"><span>Nom</span><input name="nom" autocomplete="name" required></label>
+          <label class="ac__champ"><span>E-mail</span><input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></label>
+        </div>
+        <label class="ac__champ"><span>Message <em>(facultatif)</em></span><textarea name="message" rows="3" placeholder="Une question, une ville de livraison, une date souhaitée."></textarea></label>
+        <div class="ac__pied">
+          <button class="pastille pastille--grande" type="submit" id="btAcheter"><span>Envoyer la demande</span></button>
+          <p class="ac__note">Une phrase sur la suite : qui confirme la disponibilité, le paiement et la livraison, sous quel délai.</p>
+        </div>
+        <p class="ac__etat" id="acEtat" role="status" aria-live="polite" hidden></p>
+      </form>
+      <div class="ac__ok" id="acOk" role="status" tabindex="-1" hidden><p class="ac__nom">Demande envoyée.</p><p class="ac__note">Message de confirmation : qui répond, et quand.</p></div>
+      <a class="lien" href="#comparer">Comparer les modèles</a>
+    </div>
+  </section>
+  <!-- ===== SECTION acheter : fin ===== -->
+</main>
+
+<!-- ===== SECTION commun : début ===== -->
+<footer class="pied">
+  <p class="pied__marque">Marque</p>
+  <nav aria-label="Pied de page"><a href="#film">Produit</a><a href="#chiffres">Chiffres</a><a href="#finitions">Finitions</a><a href="#comparer">Comparer</a><a href="#acheter">Acheter</a></nav>
+  <p class="pied__note">Maquette · textes provisoires</p>
+</footer>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/film-data.js?v=2"></script>
+<script src="assets/js/site.js?v=26"></script>
+<!-- ===== SECTION commun : fin ===== -->
+</body>
+</html>

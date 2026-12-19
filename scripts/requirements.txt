@@ -1,0 +1,8 @@
+pillow
+numpy
+fonttools
+brotli
+opencv-python-headless
+skia-pathops
+imageio-ffmpeg
+potracer

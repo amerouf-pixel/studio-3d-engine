@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<!-- Option « page claire après le film » : écrire <html lang="fr" data-page="claire">. Le film reste sombre ;
+     les sections qui le suivent passent en clair (voir README.md). Sans l'attribut : page entièrement sombre. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marque — Accroche principale de la page en quelques mots</title>
+<meta name="description" content="Description de la page en 150 caractères environ : ce que fait l'entreprise, pour qui, et le bénéfice principal pour le client.">
+<meta name="theme-color" content="#0a0b0c">
+<link rel="icon" href="assets/img/marque-symbole.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/film/f1.jpg" as="image">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="sr" href="#contenu">Aller au contenu</a>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="#" aria-label="Marque, accueil"><img src="assets/img/marque-bloc.svg" alt="Marque" width="120" height="21"></a>
+  <nav aria-label="Chapitres du film">
+    <ul class="chap" data-scrub-nav>
+      <li><button class="lab" type="button">Marque</button></li>
+      <li><button class="lab" type="button">Service 1</button></li>
+      <li><button class="lab" type="button">Service 2</button></li>
+      <li><button class="lab" type="button">Service 3</button></li>
+      <li><button class="lab" type="button">Service 4</button></li>
+    </ul>
+  </nav>
+  <div class="hdr__r">
+    <a class="lnk" href="#services" data-type>Services</a>
+    <a class="btn" href="#contact" data-type>Action principale <span class="arw" aria-hidden="true"><i>→</i><i>→</i></span></a>
+    <button class="btn btn--ghost hdr__menu" type="button" aria-controls="mnav" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a href="#film">Accueil</a><a href="#services">Services</a><a href="#offres">Offres</a><a href="#contact">Contact</a>
+  <a class="btn" href="#contact">Action principale <span aria-hidden="true">→</span></a>
+</nav>
+
+<main id="contenu">
+<!-- ===================== FILM ===================== -->
+<section class="film" id="film" aria-label="Marque, présentation">
+  <div class="film__stage" aria-hidden="true">
+    <div class="film__layer" data-scrub-layer><img src="assets/img/film/f1.jpg" data-end="assets/img/film/A.jpg" alt="" fetchpriority="high"></div>
+    <div class="film__layer" data-scrub-layer><img src="assets/img/film/f2.jpg" data-end="assets/img/film/C2.jpg" alt="" loading="lazy"></div>
+    <div class="film__layer" data-scrub-layer><img src="assets/img/film/f3.jpg" data-end="assets/img/film/G2.jpg" alt="" loading="lazy"></div>
+    <div class="film__layer" data-scrub-layer><img src="assets/img/film/f4.jpg" data-end="assets/img/film/D2.jpg" alt="" loading="lazy"></div>
+    <div class="film__layer" data-scrub-layer><img src="assets/img/film/f5.jpg" data-end="assets/img/film/E.jpg" alt="" loading="lazy"></div>
+    <div class="film__veil"></div>
+    <div class="film__grain"></div>
+  </div>
+
+  <div class="film__bands">
+    <!-- 0 · Héros (plan 1 : le logo entier tourne au-dessus du décor) -->
+    <div class="band" data-scrub-band style="height:180vh">
+      <div class="band__pin">
+        <div class="hero" data-copy>
+          <div class="hero__bl">
+            <span class="tag lab"><span data-decode>Métier · Ville</span></span>
+            <h1 class="d1" data-lines><span class="ln"><span>La promesse principale</span></span><span class="ln"><span>en deux lignes courtes.</span></span></h1>
+            <p class="hero__sub" data-fade>Une phrase qui précise l'offre : ce que vous faites, pour qui, et en combien de temps.</p>
+            <div class="hero__cta" data-fade>
+              <a class="btn" href="#contact" data-type>Action principale <span class="arw" aria-hidden="true"><i>→</i><i>→</i></span></a>
+              <a class="lnk" href="#services" data-type>Voir les services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · Service 1 (plan 2 : premier gros plan du logo) -->
+    <div class="band" data-scrub-band style="height:190vh">
+      <div class="band__pin">
+        <div class="cap" data-copy>
+          <div class="cap__k lab"><span class="num">01</span><span>/</span><b>Service 1</b></div>
+          <h2 class="d2" data-lines><span class="ln"><span>Titre du service 1</span></span><span class="ln"><span>sur deux lignes courtes.</span></span></h2>
+          <p class="p" data-fade>Deux phrases qui décrivent le service : ce qui est fait, comment, et ce que le client y gagne concrètement.</p>
+          <div class="cap__data"><span class="n num">00<sup>h</sup></span><p class="p">Un chiffre clé du service, avec son contexte : client, période ou mesure.</p></div>
+        </div>
+        <div class="tele" aria-hidden="true"><span class="lab">Rotation <b class="num" data-rot>+0,0°</b></span><span class="lab">Plan <b>02 / 05</b></span></div>
+      </div>
+    </div>
+
+    <!-- 2 · Service 2 (plan 3 : deuxième gros plan du logo) -->
+    <div class="band" data-scrub-band style="height:190vh">
+      <div class="band__pin">
+        <div class="cap" data-copy>
+          <div class="cap__k lab"><span class="num">02</span><span>/</span><b>Service 2</b></div>
+          <h2 class="d2" data-lines><span class="ln"><span>Titre du service 2</span></span><span class="ln"><span>sur deux lignes courtes.</span></span></h2>
+          <p class="p" data-fade>Deux phrases qui décrivent le service : ce qui est fait, comment, et ce que le client y gagne concrètement.</p>
+          <div class="cap__data"><span class="n num">00<sup>%</sup></span><p class="p">Un chiffre clé du service, avec son contexte : client, période ou mesure.</p></div>
+        </div>
+        <div class="tele" aria-hidden="true"><span class="lab">Rotation <b class="num" data-rot>+7,5°</b></span><span class="lab">Plan <b>03 / 05</b></span></div>
+      </div>
+    </div>
+
+    <!-- 3 · Service 3 (plan 4 : troisième gros plan du logo) -->
+    <div class="band" data-scrub-band style="height:190vh">
+      <div class="band__pin">
+        <div class="cap" data-copy>
+          <div class="cap__k lab"><span class="num">03</span><span>/</span><b>Service 3</b></div>
+          <h2 class="d2" data-lines><span class="ln"><span>Titre du service 3</span></span><span class="ln"><span>sur deux lignes courtes.</span></span></h2>
+          <p class="p" data-fade>Deux phrases qui décrivent le service : ce qui est fait, comment, et ce que le client y gagne concrètement.</p>
+          <div class="cap__data"><span class="n num">0,0<sup>unité</sup></span><p class="p">Un chiffre clé du service, avec son contexte : client, période ou mesure.</p></div>
+        </div>
+        <div class="tele" aria-hidden="true"><span class="lab">Rotation <b class="num" data-rot>+15,0°</b></span><span class="lab">Plan <b>04 / 05</b></span></div>
+      </div>
+    </div>
+
+    <!-- 4 · Service 4 (plan 5 : recul jusqu'au plan large) -->
+    <div class="band" data-scrub-band style="height:170vh">
+      <div class="band__pin">
+        <div class="cap" data-copy>
+          <div class="cap__k lab"><span class="num">04</span><span>/</span><b>Service 4</b></div>
+          <h2 class="d2" data-lines><span class="ln"><span>Titre du service 4</span></span><span class="ln"><span>sur deux lignes courtes.</span></span></h2>
+          <p class="p" data-fade>Deux phrases qui décrivent le service : ce qui est fait, comment, et ce que le client y gagne concrètement.</p>
+          <div class="cap__data"><span class="n num">00<sup>jours</sup></span><p class="p">Un chiffre clé du service, avec son contexte : client, période ou mesure.</p></div>
+        </div>
+        <div class="tele" aria-hidden="true"><span class="lab">Rotation <b class="num" data-rot>+30,0°</b></span><span class="lab">Plan <b>05 / 05</b></span></div>
+      </div>
+    </div>
+    <div class="film__hold" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ===================== CLIENTS (noms des clients en mots-symboles : un style de .wm par nom) ===================== -->
+<section class="sec clients" aria-labelledby="t-clients">
+  <div class="wrap">
+    <div class="clients__top">
+      <h2 class="lab" id="t-clients">Ils nous font confiance</h2>
+      <p class="lab"><span class="num">00</span> projets · <span class="num">00</span> secteurs</p>
+    </div>
+    <ul class="grid-logos" data-logos>
+      <li><span class="wm wm--a">CLIENT 1</span></li>
+      <li><span class="wm wm--c">client 2</span></li>
+      <li><span class="wm wm--b">Client&nbsp;3</span></li>
+      <li><span class="wm wm--f">Client 4</span></li>
+      <li><span class="wm wm--e">client/5</span></li>
+      <li><span class="wm wm--d">Client 6</span></li>
+      <li><span class="wm wm--a">CLIENT 7</span></li>
+      <li><span class="wm wm--c">Client 8</span></li>
+      <li><span class="wm wm--e">Client 9</span></li>
+      <li><span class="wm wm--b">Client 10</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SERVICES (icônes : formes provisoires, à remplacer par des icônes du métier) ===================== -->
+<section class="sec svcs" id="services" aria-labelledby="t-svcs">
+  <div class="wrap">
+    <div class="svcs__top">
+      <div class="head" style="margin:0"><span class="tag lab"><span data-decode>Services</span></span><h2 class="d2" id="t-svcs" data-lines><span class="ln"><span>Ce que vous proposez,</span></span><span class="ln"><span>dit en une phrase.</span></span></h2></div>
+      <p class="p">Une phrase qui résume l'offre complète et ce qui vous distingue.</p>
+    </div>
+    <ul class="svc-grid">
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><circle cx="16" cy="16" r="11"/></svg></span><span class="svc-i__n lab num">01</span><h3 class="d4">Service 1</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><rect x="5.5" y="5.5" width="21" height="21" rx="1.5"/></svg></span><span class="svc-i__n lab num">02</span><h3 class="d4">Service 2</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 5l12 21H4z"/></svg></span><span class="svc-i__n lab num">03</span><h3 class="d4">Service 3</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 4l10.4 6v12L16 28 5.6 22V10z"/></svg></span><span class="svc-i__n lab num">04</span><h3 class="d4">Service 4</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 3.5L28.5 16 16 28.5 3.5 16z"/></svg></span><span class="svc-i__n lab num">05</span><h3 class="d4">Service 5</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg></span><span class="svc-i__n lab num">06</span><h3 class="d4">Service 6</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><rect x="5.5" y="5.5" width="8.5" height="8.5"/><rect x="18" y="5.5" width="8.5" height="8.5"/><rect x="5.5" y="18" width="8.5" height="8.5"/><rect x="18" y="18" width="8.5" height="8.5"/></svg></span><span class="svc-i__n lab num">07</span><h3 class="d4">Service 7</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+      <li class="svc-i" data-svci><span class="svc-i__ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 19a11 11 0 0 1 22 0z"/><path d="M5 25h22"/></svg></span><span class="svc-i__n lab num">08</span><h3 class="d4">Service 8</h3><p class="p">Une phrase qui dit ce que comprend le service et ce que le client obtient.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== MÉTHODE ===================== -->
+<section class="sec method" aria-labelledby="t-method">
+  <div class="wrap">
+    <div class="head head--c">
+      <span class="tag lab"><span data-decode>Méthode</span></span>
+      <h2 class="d2" id="t-method" data-lines><span class="ln"><span>Votre méthode</span></span><span class="ln"><span>en trois étapes.</span></span></h2>
+      <p class="p" data-fade>Une phrase qui rassure : prix annoncé, délais, validation à chaque étape.</p>
+    </div>
+    <div class="steps" data-steps>
+      <article class="step"><div class="step__img"><img src="assets/img/step-1.jpg" alt="" loading="lazy"></div><span class="step__n num">01</span><h3 class="d4">Étape 1</h3><p class="p">Ce qui se passe pendant cette étape, et ce que le client valide à la fin.</p><div class="step__dur lab"><span>Phase 1</span><b class="num">00 jours</b></div></article>
+      <article class="step"><div class="step__img"><img src="assets/img/step-2.jpg" alt="" loading="lazy"></div><span class="step__n num">02</span><h3 class="d4">Étape 2</h3><p class="p">Ce qui se passe pendant cette étape, et ce que le client valide à la fin.</p><div class="step__dur lab"><span>Phase 2</span><b class="num">00 jours</b></div></article>
+      <article class="step"><div class="step__img"><img src="assets/img/step-3.jpg" alt="" loading="lazy"></div><span class="step__n num">03</span><h3 class="d4">Étape 3</h3><p class="p">Ce qui se passe pendant cette étape, et ce que le client valide à la fin.</p><div class="step__dur lab"><span>Phase 3</span><b>En continu</b></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OUTILS ===================== -->
+<section class="sec tools" aria-labelledby="t-tools">
+  <div class="wrap">
+    <div class="head head--c">
+      <span class="tag lab"><span data-decode>Outils</span></span>
+      <h2 class="d2" id="t-tools" data-lines><span class="ln"><span>Les outils ou partenaires</span></span><span class="ln"><span>avec qui vous travaillez.</span></span></h2>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker__row" data-ticker="1"><span>Outil 1</span><span>Outil 2</span><span>Outil 3</span><span>Outil 4</span><span>Outil 5</span><span>Outil 6</span><span>Outil 7</span><span>Outil 8</span><span>Outil 9</span><span>Outil 10</span><span>Outil 11</span><span>Outil 12</span></div></div>
+  <div class="ticker"><div class="ticker__row" data-ticker="-1"><span>Outil 13</span><span>Outil 14</span><span>Outil 15</span><span>Outil 16</span><span>Outil 17</span><span>Outil 18</span><span>Outil 19</span><span>Outil 20</span><span>Outil 21</span><span>Outil 22</span><span>Outil 23</span><span>Outil 24</span></div></div>
+</section>
+
+<!-- ===================== OFFRES ===================== -->
+<section class="sec offers" id="offres" aria-labelledby="t-plans">
+  <div class="wrap">
+    <div class="plans__top">
+      <div class="head" style="margin:0"><span class="tag lab"><span data-decode>Offres</span></span><h2 class="d2" id="t-plans" data-lines><span class="ln"><span>Vos offres et vos prix,</span></span><span class="ln"><span>annoncés clairement.</span></span></h2></div>
+      <div class="toggle" role="group" aria-label="Mode de paiement"><span class="toggle__k"></span><button type="button" aria-pressed="true" data-mode="projet">Au projet</button><button type="button" aria-pressed="false" data-mode="abo">À l'année <em>−00&nbsp;%</em></button></div>
+    </div>
+    <div class="plans">
+      <article class="plan"><div class="plan__top"><h3 class="d4">Offre 1</h3><span class="lab">Durée</span></div><p class="p">Une phrase qui dit pour qui est cette offre et ce qu'elle apporte.</p>
+        <div class="price"><div data-p="projet"><span class="n num">0&nbsp;000&nbsp;€</span><span class="u">HT</span></div><div data-p="abo" class="is-off"><span class="n num">0&nbsp;000&nbsp;€</span><span class="u">HT</span></div></div>
+        <p class="plan__note">Note sous le prix</p>
+        <ul><li>Ce qui est inclus n° 1</li><li>Ce qui est inclus n° 2</li><li>Ce qui est inclus n° 3</li><li>Ce qui est inclus n° 4</li></ul>
+        <a class="btn btn--ghost" href="#contact" data-type>Choisir l'offre 1 <span class="arw" aria-hidden="true"><i>→</i><i>→</i></span></a></article>
+      <article class="plan plan--hi"><div class="plan__top"><h3 class="d4">Offre 2</h3><span class="lab">Mise en avant</span></div><p class="p">Une phrase qui dit pour qui est cette offre et ce qu'elle apporte.</p>
+        <div class="price"><div data-p="projet"><span class="n num">00&nbsp;000&nbsp;€</span><span class="u">HT</span></div><div data-p="abo" class="is-off"><span class="n num">0&nbsp;000&nbsp;€</span><span class="u">HT / mois</span></div></div>
+        <p class="plan__note" data-note data-note-projet="Note sous le prix (au projet)" data-note-abo="Note sous le prix (à l'année)">Note sous le prix (au projet)</p>
+        <ul><li>Ce qui est inclus n° 1</li><li>Ce qui est inclus n° 2</li><li>Ce qui est inclus n° 3</li><li>Ce qui est inclus n° 4</li><li>Ce qui est inclus n° 5</li></ul>
+        <a class="btn" href="#contact" data-type>Action principale <span class="arw" aria-hidden="true"><i>→</i><i>→</i></span></a></article>
+      <article class="plan"><div class="plan__top"><h3 class="d4">Offre 3</h3><span class="lab">Durée</span></div><p class="p">Une phrase qui dit pour qui est cette offre et ce qu'elle apporte.</p>
+        <div class="price"><div data-p="projet"><span class="n num">0&nbsp;000&nbsp;€</span><span class="u">HT / mois</span></div><div data-p="abo" class="is-off"><span class="n num">0&nbsp;000&nbsp;€</span><span class="u">HT / mois</span></div></div>
+        <p class="plan__note">Note sous le prix</p>
+        <ul><li>Ce qui est inclus n° 1</li><li>Ce qui est inclus n° 2</li><li>Ce qui est inclus n° 3</li><li>Ce qui est inclus n° 4</li></ul>
+        <a class="btn btn--ghost" href="#contact" data-type>Choisir l'offre 3 <span class="arw" aria-hidden="true"><i>→</i><i>→</i></span></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="sec faqs" aria-labelledby="t-faq">
+  <div class="wrap faq">
+    <div class="faq__head"><span class="tag lab"><span data-decode>Questions</span></span><h2 class="d2" id="t-faq" data-lines><span class="ln"><span>Les questions</span></span><span class="ln"><span>fréquentes.</span></span></h2><p class="p" data-fade>Une autre question ? Écrivez à <a class="lnk" href="mailto:contact@exemple.fr">contact@exemple.fr</a></p></div>
+    <div class="faq__list">
+      <div class="qa" data-open><button type="button" aria-expanded="true"><span>Question fréquente n° 1 ?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a"><div><p class="p">Une réponse courte et précise, en deux ou trois phrases, qui lève un frein à la prise de contact.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false"><span>Question fréquente n° 2 ?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a"><div><p class="p">Une réponse courte et précise, en deux ou trois phrases, qui lève un frein à la prise de contact.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false"><span>Question fréquente n° 3 ?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a"><div><p class="p">Une réponse courte et précise, en deux ou trois phrases, qui lève un frein à la prise de contact.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false"><span>Question fréquente n° 4 ?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a"><div><p class="p">Une réponse courte et précise, en deux ou trois phrases, qui lève un frein à la prise de contact.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false"><span>Question fréquente n° 5 ?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a"><div><p class="p">Une réponse courte et précise, en deux ou trois phrases, qui lève un frein à la prise de contact.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false"><span>Question fréquente n° 6 ?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a"><div><p class="p">Une réponse courte et précise, en deux ou trois phrases, qui lève un frein à la prise de contact.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="cta" id="contact" aria-labelledby="t-cta">
+  <div class="cta__bg" aria-hidden="true"><img src="assets/img/montagne.jpg" alt="" loading="lazy" data-par-img></div>
+  <div class="cta__in">
+    <span class="tag lab"><span data-decode>Contact</span></span>
+    <h2 class="d1" id="t-cta" data-lines><span class="ln"><span>Titre du contact</span></span><span class="ln"><span>sur deux lignes.</span></span></h2>
+    <p class="p p--l" data-fade>Une phrase qui dit ce qui se passe après l'envoi : qui répond, sous quel délai, avec quoi.</p>
+    <!-- Envoi : data-email = adresse qui reçoit les demandes (e-mail prérempli dans la messagerie de l'internaute) ;
+         data-envoi="https://…" pour un envoi direct (data-format="json" si besoin). Voir README.md. -->
+    <form data-form data-email="contact@exemple.fr" data-objet="Demande de rappel depuis le site" novalidate>
+      <label class="sr" for="mail">Votre e-mail professionnel</label>
+      <input id="mail" name="email" type="email" placeholder="vous@exemple.fr" autocomplete="email" required>
+      <button class="btn" type="submit"><span data-btxt>Action principale</span> <span class="arw" aria-hidden="true"><i>→</i><i>→</i></span></button>
+    </form>
+    <p class="cta__etat" data-etat role="status" aria-live="polite" hidden></p>
+    <p class="cta__ok lab" role="status"><b>Demande reçue.</b> Message de confirmation : qui répond, et quand.</p>
+    <div class="cta__fine lab"><span>Engagement n° 1</span><span>Engagement n° 2</span><span>Engagement n° 3</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft__grid">
+    <div class="ft__brand">
+      <img class="ft__logo" src="assets/img/marque-bloc.svg" alt="Marque" style="height:24px;width:auto">
+      <p class="d3" style="margin-top:28px;max-width:12em">La promesse principale, reprise en une ligne.</p>
+      <div class="ft__glass" data-glass aria-label="Symbole de la marque en verre, faites-le tourner"><span class="lab">Faites-le tourner</span></div>
+    </div>
+    <nav aria-label="Pied de page"><h2 class="lab">Navigation</h2><ul><li><a href="#film">Accueil</a></li><li><a href="#services">Services</a></li><li><a href="#offres">Offres</a></li><li><a href="#contact">Contact</a></li><li><a href="#">Mentions légales</a></li></ul></nav>
+    <div class="ft__c">
+      <div><h2 class="lab">Écrire</h2><a class="ft__mail" href="mailto:contact@exemple.fr">contact@exemple.fr</a></div>
+      <div><h2 class="lab">Appeler</h2><a class="d4 num" href="tel:+33000000000" style="display:block;margin-top:10px">+33&nbsp;0&nbsp;00&nbsp;00&nbsp;00&nbsp;00</a></div>
+      <div><h2 class="lab">Adresse</h2><p class="p" style="margin-top:10px">Ville</p></div>
+    </div>
+  </div>
+  <img class="ft__name" src="assets/img/marque-logotype.svg" alt="" aria-hidden="true">
+  <div class="ft__bot lab"><span>© 2026 Marque. Tous droits réservés.</span><span>Maquette · textes provisoires</span></div>
+</footer>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/film-data.js"></script>
+<script src="assets/js/mood.js"></script>
+<script src="assets/js/scrub.js"></script>
+<script src="assets/js/film.js"></script>
+<script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/glass.js"></script>
+</body>
+</html>

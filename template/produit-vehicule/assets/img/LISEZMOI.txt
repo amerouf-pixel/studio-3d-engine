@@ -1,0 +1,1 @@
+Images du site (WebP) à produire pour chaque véhicule ou produit : liste, rôle et outil dans ../../README.md.

@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- Thème : data-theme="sombre" (par défaut) ou "clair" (tout le site en clair, film compris : film tourné en studio blanc ou gris clair) -->
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Produit — Marque (maquette, textes provisoires)</title>
+<meta name="description" content="Une phrase qui décrit la page : le produit, ce qu’il apporte, et l’invitation à venir l’essayer.">
+<!-- maquette : à retirer à la mise en ligne -->
+<meta name="robots" content="noindex, nofollow">
+<!-- couleur de la barre du navigateur : recopiée depuis --fond par site.js, suivant le thème -->
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='8' y='15' width='16' height='2' fill='%23FF3B3B'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<!-- ===== SECTION commun : début ===== -->
+<div class="bar" id="bar" aria-hidden="true"></div>
+<header class="top">
+  <a class="top__logo" href="#film" aria-label="Marque, retour au début">Marque</a>
+  <a class="top__cta" href="#essai">Réserver un essai</a>
+</header>
+<div class="mention">Maquette</div>
+<!-- ===== SECTION commun : fin ===== -->
+
+<main>
+  <!-- ===== SECTION film : début ===== -->
+  <!-- Un seul plan épinglé : film en 4 plans (révélation, orbite vers le profil, vers l'arrière, montée au-dessus),
+       piloté par le défilement avec lissage. La vue du dessus devient la transition : le studio s'efface, le véhicule
+       détouré reste, le mot géant apparaît derrière lui, le véhicule recule, les chiffres arrivent autour, pause, puis
+       le véhicule part vers le haut. -->
+  <section class="film" id="film" aria-label="Le produit en studio">
+    <!-- menu des chapitres (fixe, à droite) : un lien par plan du film, data-ch = numéro du chapitre (0 à 3) -->
+    <nav class="chap" id="nav" aria-label="Chapitres du film">
+      <a href="#film" data-ch="0" data-n="01">Révélation</a><a href="#film" data-ch="1" data-n="02">Profil</a><a href="#film" data-ch="2" data-n="03">Arrière</a><a href="#film" data-ch="3" data-n="04">Au-dessus</a>
+    </nav>
+    <div class="stage" id="stage">
+      <h1 class="sr">Produit, par Marque</h1>
+      <div class="plateau" id="plateau">
+        <div class="cover"><video id="v" muted playsinline preload="auto" data-src="assets/video/film.mp4" data-src-mobile="assets/video/film-mobile.mp4" poster="assets/img/affiche.webp" aria-hidden="true"></video></div>
+      </div>
+      <!-- mot d'intro en tracés (scripts/objet_contour_svg.py) : chaque lettre se dessine au chargement -->
+      <div class="intro" id="intro" aria-hidden="true"><svg class="intro__svg" viewBox="-20 -20 4570 769" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M72 729V0H415Q495 0 551.5 26.0Q608 52 638.5 101.0Q669 150 669 220Q669 287 638.5 336.5Q608 386 551.0 413.0Q494 440 414 440H110V729ZM110 404H412Q519 404 574.0 353.5Q629 303 629 220Q629 134 574.0 85.5Q519 37 412 37H110Z"/><path d="M750.0 729V0H1145.0Q1188.0 0 1222.5 8.0Q1257.0 16 1284.0 32.0Q1311.0 48 1329.0 71.0Q1347.0 94 1356.5 123.5Q1366.0 153 1366.0 189Q1366.0 256 1333.5 302.5Q1301.0 349 1235.0 368V375Q1278.0 381 1303.0 400.0Q1328.0 419 1339.0 449.5Q1350.0 480 1350.0 522V656Q1350.0 673 1351.5 691.0Q1353.0 709 1361.0 729H1323.0Q1316.0 712 1314.0 694.0Q1312.0 676 1312.0 652V529Q1312.0 483 1299.0 453.0Q1286.0 423 1252.0 408.0Q1218.0 393 1155.0 393H788.0V729ZM788.0 358H1141.0Q1241.0 358 1284.0 312.0Q1327.0 266 1327.0 193Q1327.0 152 1314.0 122.5Q1301.0 93 1276.0 73.5Q1251.0 54 1217.0 45.0Q1183.0 36 1141.0 36H788.0Z"/><path d="M1809.0 737Q1723.0 737 1653.0 710.5Q1583.0 684 1533.0 634.5Q1483.0 585 1456.0 516.5Q1429.0 448 1429.0 365Q1429.0 281 1456.0 212.5Q1483.0 144 1533.0 95.0Q1583.0 46 1653.0 19.5Q1723.0 -7 1809.0 -7Q1895.0 -7 1965.0 19.5Q2035.0 46 2085.0 95.5Q2135.0 145 2162.0 213.0Q2189.0 281 2189.0 365Q2189.0 449 2162.0 517.5Q2135.0 586 2084.5 635.0Q2034.0 684 1964.5 710.5Q1895.0 737 1809.0 737ZM1809.0 701Q1915.0 701 1991.0 658.5Q2067.0 616 2108.0 540.5Q2149.0 465 2149.0 365Q2149.0 289 2125.5 227.5Q2102.0 166 2057.5 121.5Q2013.0 77 1950.0 53.0Q1887.0 29 1809.0 29Q1703.0 29 1627.0 71.0Q1551.0 113 1510.0 188.5Q1469.0 264 1469.0 365Q1469.0 440 1492.5 502.0Q1516.0 564 1560.5 608.5Q1605.0 653 1667.5 677.0Q1730.0 701 1809.0 701Z"/><path d="M2277.0 729V0H2585.0Q2699.0 0 2781.5 45.0Q2864.0 90 2908.5 172.0Q2953.0 254 2953.0 365Q2953.0 447 2927.5 514.5Q2902.0 582 2854.5 629.5Q2807.0 677 2739.0 703.0Q2671.0 729 2585.0 729ZM2315.0 692H2585.0Q2663.0 692 2724.0 669.0Q2785.0 646 2827.5 602.5Q2870.0 559 2892.0 498.5Q2914.0 438 2914.0 364Q2914.0 261 2873.5 188.0Q2833.0 115 2759.5 75.5Q2686.0 36 2585.0 36H2315.0Z"/><path d="M3351.0 737Q3255.0 737 3182.5 707.5Q3110.0 678 3070.0 611.5Q3030.0 545 3030.0 435V0H3068.0V431Q3068.0 519 3097.0 579.0Q3126.0 639 3188.5 669.5Q3251.0 700 3351.0 700Q3453.0 700 3515.5 669.0Q3578.0 638 3606.5 577.5Q3635.0 517 3635.0 431V0H3673.0V435Q3673.0 544 3633.0 610.5Q3593.0 677 3521.0 707.0Q3449.0 737 3351.0 737Z"/><path d="M3785.0 729V0H3823.0V729Z"/><path d="M4184.0 729V36H3891.0V0H4514.0V36H4222.0V729Z"/></svg></div>
+      <!-- mot géant derrière le véhicule (police Contour Produit), apparition lettre par lettre -->
+      <div class="mot" id="mot" aria-hidden="true">Produit</div>
+      <!-- départ : reflets du sol qui filent vers le bas pendant que le véhicule accélère vers le haut -->
+      <div class="piste" id="piste" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <!-- calque détouré tiré de la dernière image du film (sous la vidéo : fondu enchaîné exact au relais) -->
+      <div class="plateau plateau--net" id="calque">
+        <div class="cover trainee" aria-hidden="true"><i id="trainee"></i></div>
+        <div class="cover" id="occl" style="opacity:0"><img src="assets/img/calque-fin.webp" alt="Produit vu du dessus"></div>
+      </div>
+      <div class="veil" id="veil" aria-hidden="true"></div>
+
+      <!-- chiffres clés autour du véhicule : data-n = valeur comptée (point pour les décimales), data-d = nombre de décimales.
+           Tant que data-n vaut 0, le texte provisoire (000) reste affiché tel quel. -->
+      <div class="chiffres" id="chiffres">
+        <div class="chiffre g1"><b><span class="n" data-n="000">000</span><sup>unité</sup></b><span>Premier chiffre clé</span></div>
+        <div class="chiffre g2"><b><span class="n" data-n="0.0" data-d="1">0,0</span><sup>unité</sup></b><span>Deuxième chiffre clé</span></div>
+        <div class="chiffre d1"><b><span class="n" data-n="000">000</span><sup>unité</sup></b><span>Troisième chiffre clé</span></div>
+        <div class="chiffre d2"><b><span class="n" data-n="000">000</span><sup>unité</sup></b><span>Quatrième chiffre clé</span></div>
+      </div>
+      <div class="source" id="source"><p>Version et source des chiffres · conditions de mesure en une ligne.</p></div>
+
+      <div class="cap" id="cap" aria-live="polite"><div class="label" id="capN">01 / Révélation</div><p id="capT"></p></div>
+      <div class="count" id="count" aria-hidden="true"><span class="count__n"><span id="countN">01</span></span><small>/ 04</small></div>
+      <div class="hint" id="hint">Découvrir</div>
+    </div>
+  </section>
+  <!-- ===== SECTION film : fin ===== -->
+
+  <!-- ===== SECTION route : début ===== -->
+  <!-- SUR LA ROUTE : le véhicule vient de partir, on le retrouve dehors. Quatre scènes plein écran qui sortent du noir
+       et se recouvrent par le bas (bord fondu), un grand mot par scène. -->
+  <section class="route" id="route" aria-labelledby="roT">
+    <div class="route__stage">
+      <div class="scene"><img src="assets/img/route-1.webp" alt="Le produit en situation, scène 1 : décrire le lieu et l’action" loading="lazy"></div>
+      <div class="scene"><img src="assets/img/route-2.webp" alt="Le produit en situation, scène 2 : décrire le lieu et l’action" loading="lazy"></div>
+      <div class="scene"><img src="assets/img/route-3.webp" alt="Le produit en situation, scène 3 : décrire le lieu et l’action" loading="lazy"></div>
+      <div class="scene"><img src="assets/img/route-4.webp" alt="Le produit en situation, scène 4 : décrire le lieu et l’action" loading="lazy"></div>
+      <div class="route__voile" aria-hidden="true"></div>
+      <div class="route__kicker"><div class="label">Sur la route</div><h2 id="roT">Titre de la section : une promesse courte.</h2></div>
+      <div class="route__textes">
+        <article class="rt"><span class="rt__n">01 / 04</span><h3 class="rt__mot"><span>Lieu 1</span></h3><p>Une phrase factuelle et chiffrée sur ce que le produit permet ici (000 unité).</p></article>
+        <article class="rt"><span class="rt__n">02 / 04</span><h3 class="rt__mot"><span>Lieu 2</span></h3><p>Une phrase factuelle sur un usage concret dans ce lieu, avec un chiffre.</p></article>
+        <article class="rt"><span class="rt__n">03 / 04</span><h3 class="rt__mot"><span>Lieu 3</span></h3><p>Une phrase factuelle sur une capacité qui se voit sur la photo (000 unité).</p></article>
+        <article class="rt"><span class="rt__n">04 / 04</span><h3 class="rt__mot"><span>Lieu 4</span></h3><p>Une phrase factuelle qui termine le parcours, avec un dernier chiffre.</p></article>
+      </div>
+      <ol class="route__traits" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    </div>
+  </section>
+  <!-- ===== SECTION route : fin ===== -->
+
+  <!-- ===== SECTION interieur : début ===== -->
+  <!-- INTÉRIEUR : on entre (l'image recule depuis le pare-brise), puis deux vues montent -->
+  <section class="interieur" id="interieur" aria-labelledby="inT">
+    <div class="interieur__stage">
+      <div class="interieur__fond"><img src="assets/img/interieur.webp" alt="Intérieur du produit : décrire la vue d’ensemble" loading="lazy"></div>
+      <div class="interieur__voile" aria-hidden="true"></div>
+      <div class="interieur__txt">
+        <div class="label">Intérieur</div>
+        <h2 id="inT" class="titre">Titre de la section<br>sur deux lignes.</h2>
+        <p class="texte">Deux phrases sur l’intérieur : ce qu’on voit, ce qu’on touche, avec un ou deux chiffres (000 unité). Rien d’autre.</p>
+      </div>
+      <div class="interieur__cartes">
+        <figure class="carte-i"><div class="carte-i__img"><img src="assets/img/interieur-detail-1.webp" alt="Détail 1 de l’intérieur : décrire" loading="lazy"></div>
+          <figcaption><b>Détail 1</b>Une phrase courte sur ce détail et ce qu’il change.</figcaption></figure>
+        <figure class="carte-i"><div class="carte-i__img"><img src="assets/img/interieur-detail-2.webp" alt="Détail 2 de l’intérieur : décrire" loading="lazy"></div>
+          <figcaption><b>Détail 2</b>Une phrase courte sur ce détail, avec un chiffre.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SECTION interieur : fin ===== -->
+
+  <!-- ===== SECTION versions : début ===== -->
+  <!-- VERSIONS : comparatif typographique, une bascule, aucune photo répétée.
+       data-a = valeur de la version 1, data-b = valeur de la version 2, data-d = décimales (0 = texte provisoire gardé). -->
+  <section class="versions" id="versions" aria-labelledby="veT">
+    <div class="versions__fond" aria-hidden="true"><img src="assets/img/versions-fond.webp" alt="" loading="lazy"></div>
+    <div class="versions__in">
+      <div class="versions__tete">
+        <div class="label">Deux versions</div>
+        <h2 id="veT" class="titre">Titre du comparatif<br>sur deux lignes.</h2>
+        <div class="bascule" role="tablist" aria-label="Version">
+          <button role="tab" type="button" data-v="0" aria-selected="false">Version 1</button>
+          <button role="tab" type="button" data-v="1" aria-selected="true">Version 2</button>
+          <i class="bascule__curseur" aria-hidden="true"></i>
+        </div>
+        <p class="versions__desc" id="veDesc">Une phrase qui résume la version 2 : ce qui la distingue de l’autre.</p>
+      </div>
+      <dl class="specs" role="tabpanel" aria-live="polite">
+        <div><dt>Caractéristique 1</dt><dd><span class="sp" data-a="000" data-b="000">000</span><small>unité</small></dd></div>
+        <div><dt>Caractéristique 2</dt><dd><span class="sp" data-a="0.0" data-b="0.0" data-d="1">0,0</span><small>unité</small></dd></div>
+        <div><dt>Caractéristique 3</dt><dd><span class="sp" data-a="000" data-b="000">000</span><small>unité</small></dd></div>
+        <div><dt>Caractéristique 4</dt><dd><span class="sp" data-a="000" data-b="000">000</span><small>unité</small></dd></div>
+      </dl>
+      <div class="versions__pied">
+        <a class="bouton" href="#essai" id="veCta"><span>Essayer la version 2</span></a>
+        <p class="versions__note">Source des chiffres et conditions de mesure. Prix : à préciser.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SECTION versions : fin ===== -->
+
+  <!-- ===== SECTION essai : début ===== -->
+  <!-- ESSAI : un vrai formulaire (version, lieu et date, coordonnées) + récapitulatif en direct. Aucune fausse
+       confirmation : data-email = adresse qui reçoit les demandes (sans data-envoi, la messagerie de l'internaute s'ouvre
+       avec un e-mail prérempli) ; data-envoi="https://…" = envoi direct (service de formulaires ou fonction serveur ;
+       data-format="json" si le service attend du JSON). Voir README, « Le formulaire d'essai ». -->
+  <section class="essai" id="essai" aria-labelledby="esT">
+    <div class="essai__grille">
+      <aside class="essai__col">
+        <div class="label">Réserver un essai</div>
+        <h2 id="esT" class="titre">Titre de l’appel à l’essai.</h2>
+        <p class="texte">Une ou deux phrases : durée de l’essai, qui vous accompagne, délai de confirmation (sous 00 h).</p>
+        <div class="recap" id="recap" aria-live="polite">
+          <div class="recap__img"><img id="rcImg" src="assets/img/version-2.webp" alt="Le produit, version choisie" loading="lazy"></div>
+          <dl>
+            <div><dt>Version</dt><dd id="rcV">Version 2</dd></div>
+            <div><dt>Lieu</dt><dd id="rcL">—</dd></div>
+            <div><dt>Date</dt><dd id="rcD">—</dd></div>
+            <div><dt>Créneau</dt><dd id="rcC">—</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+      <div class="essai__form">
+        <form class="fo" id="form" data-email="contact@exemple.fr" data-objet="Demande d’essai" novalidate>
+          <fieldset class="fo__bloc">
+            <legend><b>1</b>Version</legend>
+            <div class="choix">
+              <label class="choix__carte"><input type="radio" name="version" value="Version 1" data-img="assets/img/version-1.webp">
+                <span class="choix__t"><strong>Version 1</strong><small>Détail · 000 unité · 000 unité</small></span><i class="choix__coche" aria-hidden="true"></i></label>
+              <label class="choix__carte"><input type="radio" name="version" value="Version 2" data-img="assets/img/version-2.webp" checked>
+                <span class="choix__t"><strong>Version 2</strong><small>Détail · 000 unité · 000 unité</small></span><i class="choix__coche" aria-hidden="true"></i></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fo__bloc">
+            <legend><b>2</b>Lieu et date</legend>
+            <div class="fo__ligne">
+              <div class="champ"><label for="fLieu">Lieu de l’essai</label>
+                <select id="fLieu" name="lieu" required><option value="">Choisir une ville</option><option>Ville 1</option><option>Ville 2</option><option>Ville 3</option><option>Ville 4</option><option>Ville 5</option><option>Ville 6</option></select>
+                <span class="champ__err">Choisissez une ville.</span></div>
+              <div class="champ"><label for="fDate">Date</label>
+                <input id="fDate" name="date" type="date" required>
+                <span class="champ__err">Choisissez une date à venir.</span></div>
+            </div>
+            <div class="champ champ--libre"><span class="champ__lib" id="lCr">Créneau</span>
+              <div class="pastilles" role="radiogroup" aria-labelledby="lCr">
+                <label><input type="radio" name="creneau" value="10 h" required><span>10 h</span></label>
+                <label><input type="radio" name="creneau" value="12 h"><span>12 h</span></label>
+                <label><input type="radio" name="creneau" value="14 h 30"><span>14 h 30</span></label>
+                <label><input type="radio" name="creneau" value="17 h"><span>17 h</span></label>
+              </div>
+              <span class="champ__err">Choisissez un créneau.</span></div>
+          </fieldset>
+
+          <fieldset class="fo__bloc">
+            <legend><b>3</b>Vos coordonnées</legend>
+            <div class="fo__ligne">
+              <div class="champ"><label for="fPrenom">Prénom</label><input id="fPrenom" name="prenom" autocomplete="given-name" required><span class="champ__err">Indiquez votre prénom.</span></div>
+              <div class="champ"><label for="fNom">Nom</label><input id="fNom" name="nom" autocomplete="family-name" required><span class="champ__err">Indiquez votre nom.</span></div>
+            </div>
+            <div class="fo__ligne">
+              <div class="champ"><label for="fMail">E-mail</label><input id="fMail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required><span class="champ__err">Adresse e-mail invalide.</span></div>
+              <div class="champ"><label for="fTel">Téléphone <em>(facultatif)</em></label><input id="fTel" name="tel" type="tel" autocomplete="tel"></div>
+            </div>
+            <label class="case-a-cocher"><input type="checkbox" name="accord" required><span class="case-a-cocher__b" aria-hidden="true"></span>
+              <span>J’accepte d’être contacté pour organiser cet essai.</span></label>
+            <span class="champ__err champ__err--case">Cochez la case pour continuer.</span>
+          </fieldset>
+
+          <div class="fo__pied">
+            <button class="envoyer bouton" type="submit" id="envoyer"><span>Envoyer la demande</span></button>
+            <p class="fo__note">Une phrase sur les données : qui reçoit la demande, pour quoi faire, combien de temps elle est gardée.</p>
+          </div>
+          <p class="fo__etat" id="foEtat" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div class="recu" id="recu" hidden role="status" tabindex="-1">
+          <div class="label">Demande reçue</div>
+          <p class="recu__t" id="recuT"></p>
+          <p class="recu__ref" id="recuRef"></p>
+          <p class="recu__n">Une phrase utile en attendant : qui confirme le créneau, et sous quel délai.</p>
+          <button class="bouton recu__retour" type="button" id="recuRetour"><span>Modifier la demande</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SECTION essai : fin ===== -->
+</main>
+
+<!-- ===== SECTION commun : début ===== -->
+<!-- flou de vitesse vertical du départ (utilisé par la SECTION film) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="flouVitesse" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur id="flouV" stdDeviation="0 0"/></filter></svg>
+<footer class="pied">
+  <div>Marque · Maquette · textes provisoires. Contact : <a href="mailto:contact@exemple.fr">contact@exemple.fr</a></div>
+  <a href="#film" class="haut">Retour en haut</a>
+</footer>
+
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/site.js?v=1"></script>
+<!-- ===== SECTION commun : fin ===== -->
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "titre": "Site de marque — budget de référence (formule complète, un accent choisi)",
+  "images": [
+    {"modele": "gpt_image_2_6", "resolution": "4k", "nombre": 1, "note": "décor maître"},
+    {"modele": "gpt_image_2_6", "resolution": "4k", "nombre": 6, "note": "images clés A, B, C, G, D, E (re-render)"},
+    {"modele": "upscale_image", "resolution": "4k", "nombre": 3, "note": "gros plans C2, G2, D2 (recadrage agrandi)"},
+    {"modele": "gpt_image_2_6", "resolution": "4k", "nombre": 4, "note": "ambiances : 4 recolorations de l'image clé A"},
+    {"modele": "gpt_image_2_6", "resolution": "2k", "nombre": 3, "note": "méthode : 3 sculptures abstraites"},
+    {"modele": "gpt_image_2_6", "resolution": "2k", "nombre": 6, "note": "projets : 6 photos de campagne"}
+  ],
+  "videos": [
+    {"nom": "P1 A → B", "duree": 8, "prises": 1, "note": "caméra fixe, rotation lente"},
+    {"nom": "P2 B → C2", "duree": 6, "prises": 2, "note": "travelling avant"},
+    {"nom": "P3 C2 → G2", "duree": 6, "prises": 2, "note": "la caméra longe la forme"},
+    {"nom": "P4 G2 → D2", "duree": 6, "prises": 2, "note": "la caméra descend"},
+    {"nom": "P5 D2 → E", "duree": 6, "prises": 2, "note": "recul"}
+  ]
+}

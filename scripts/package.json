@@ -1,0 +1,12 @@
+{
+  "name": "3d-premium-website-tools",
+  "private": true,
+  "type": "module",
+  "description": "Outils du skill 3d-premium-website (captures, rendus 3D, tests au défilement). Navigateur installé (Chrome, sinon Chromium ou Edge : voir chrome.mjs), sur macOS, Windows et Linux : aucun navigateur téléchargé.",
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "playwright-core": "~1.62.1",
+    "puppeteer-core": "^23.11.1",
+    "three": "0.170.0"
+  }
+}
