@@ -26,13 +26,13 @@ def sb_headers(key: str) -> dict:
 def fetch_project(sb_url: str, sb_key: str, project_id: str | None) -> dict:
     headers = sb_headers(sb_key)
     if project_id:
-        url = f"{sb_url}/rest/v1/studio_3d_projects?id=eq.{project_id}&select=*"
+        url = f"{sb_url}/rest/v1/studio_3d_projets?id=eq.{project_id}&select=*"
         r = requests.get(url, headers=headers, timeout=20)
         if r.ok and r.json():
             return r.json()[0]
 
     url = (
-        f"{sb_url}/rest/v1/studio_3d_projects"
+        f"{sb_url}/rest/v1/studio_3d_projets"
         "?status=eq.en_cours_v1&order=created_at.desc&limit=1&select=*"
     )
     r = requests.get(url, headers=headers, timeout=20)
@@ -44,10 +44,12 @@ def fetch_project(sb_url: str, sb_key: str, project_id: str | None) -> dict:
 def update_project(sb_url: str, sb_key: str, project_id: str | None, data: dict) -> None:
     if not project_id:
         return
-    url = f"{sb_url}/rest/v1/studio_3d_projects?id=eq.{project_id}"
+    url = f"{sb_url}/rest/v1/studio_3d_projets?id=eq.{project_id}"
     r = requests.patch(url, headers=sb_headers(sb_key), json=data, timeout=20)
     if not r.ok:
-        print(f"[Supabase] Avertissement update: {r.status_code} {r.text[:300]}")
+        msg = f"[Supabase] Erreur update ({project_id}): {r.status_code} {r.text[:300]}"
+        print(msg)
+        raise RuntimeError(msg)
 
 
 def generate_3d_site_with_gemini(api_key: str, project: dict, payload: dict) -> dict[str, str]:
