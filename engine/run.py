@@ -226,8 +226,9 @@ def deploy_vercel_project(vercel_token: str, project_name: str, files: dict[str,
 def main() -> None:
     raw_payload = os.getenv("CLIENT_PAYLOAD", "{}")
     try:
-        payload = json.loads(raw_payload) if raw_payload else {}
-    except json.JSONDecodeError:
+        parsed = json.loads(raw_payload) if raw_payload else {}
+        payload = parsed if isinstance(parsed, dict) else {}
+    except (json.JSONDecodeError, TypeError):
         payload = {}
 
     sb_url = os.getenv("SUPABASE_URL", "").rstrip("/")
