@@ -42,11 +42,24 @@ def fetch_project(sb_url: str, sb_key: str, project_id: str | None) -> dict:
 
 
 def update_project(sb_url: str, sb_key: str, project_id: str | None, data: dict) -> None:
-    if not project_id:
+    if not project_id or not data:
         return
     url = f"{sb_url}/rest/v1/studio_3d_projets?id=eq.{project_id}"
-    r = requests.patch(url, headers=sb_headers(sb_key), json=data, timeout=20)
-    if not r.ok:
+    payload = dict(data)
+    for _ in range(5):
+        r = requests.patch(url, headers=sb_headers(sb_key), json=payload, timeout=20)
+        if r.ok:
+            return
+        if r.status_code == 400 and "PGRST204" in r.text:
+            import re as _re
+            m = _re.search(r"Could not find the '([^']+)' column", r.text)
+            col = m.group(1) if m else None
+            if col and col in payload:
+                print(f"[Supabase] Colonne absente ignorée: {col}")
+                payload.pop(col, None)
+                if not payload:
+                    return
+                continue
         msg = f"[Supabase] Erreur update ({project_id}): {r.status_code} {r.text[:300]}"
         print(msg)
         raise RuntimeError(msg)
@@ -277,8 +290,8 @@ def main() -> None:
         {
             "status": "termine_v1",
             "progress": 100,
-            "repo_url": repo_url or None,
-            "live_url": live_url or None,
+            "github_repo_url": repo_url or None,
+            "vercel_url": live_url or None,
         },
     )
     print("[Engine] Cycle terminé.")
