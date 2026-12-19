@@ -179,7 +179,7 @@ def ensure_github_repo(gh_pat: str, owner: str, repo_name: str) -> str:
         )
         if not create.ok:
             raise RuntimeError(f"Création repo GitHub échouée: {create.status_code} {create.text[:300]}")
-    return f"https://x-access-token:{gh_pat}@https://github.com/{owner}/{repo_name}.git"
+    return f"https://x-access-token:{gh_pat}@github.com/{owner}/{repo_name}.git"
 
 
 def push_files_to_repo(remote_url: str, files: dict[str, str]) -> None:
@@ -196,7 +196,8 @@ def push_files_to_repo(remote_url: str, files: dict[str, str]) -> None:
         subprocess.run(["git", "config", "user.email", "bot@10jital.com"], cwd=repo_dir, check=True, env=env)
         subprocess.run(["git", "add", "."], cwd=repo_dir, check=True, env=env)
         subprocess.run(["git", "commit", "-m", "feat: generate 3d showcase site"], cwd=repo_dir, check=True, env=env)
-        subprocess.run(["git", "remote", "add", "origin", remote_url], cwd=repo_dir, check=True, env=env)
+        clean_remote = re.sub(r"^https?://(?:https?://)+", "https://", remote_url)
+        subprocess.run(["git", "remote", "add", "origin", clean_remote], cwd=repo_dir, check=True, env=env)
         subprocess.run(["git", "push", "-f", "origin", "main"], cwd=repo_dir, check=True, env=env)
 
 
