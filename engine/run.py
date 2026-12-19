@@ -144,7 +144,7 @@ def generate_3d_site_with_gemini(api_key: str, project: dict, payload: dict) -> 
         f"Logo URL: {logo_url or 'aucun'}. Chapitres: {json.dumps(chapters, ensure_ascii=False)}. "
         "Réponds UNIQUEMENT avec le code HTML brut, sans ```."
     )
-    url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=){api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     try:
         r = requests.post(
             url,
@@ -169,17 +169,17 @@ def ensure_github_repo(gh_pat: str, owner: str, repo_name: str) -> str:
         "Authorization": f"Bearer {gh_pat}",
         "Accept": "application/vnd.github+json",
     }
-    check = requests.get(f"[https://api.github.com/repos/](https://api.github.com/repos/){owner}/{repo_name}", headers=headers, timeout=20)
+    check = requests.get(f"https://api.github.com/repos/{owner}/{repo_name}", headers=headers, timeout=20)
     if check.status_code == 404:
         create = requests.post(
-            "[https://api.github.com/user/repos](https://api.github.com/user/repos)",
+            "https://api.github.com/user/repos",
             headers=headers,
             json={"name": repo_name, "private": True, "auto_init": True},
             timeout=20,
         )
         if not create.ok:
             raise RuntimeError(f"Création repo GitHub échouée: {create.status_code} {create.text[:300]}")
-    return f"https://x-access-token:{gh_pat}@[github.com/](https://github.com/){owner}/{repo_name}.git"
+    return f"https://x-access-token:{gh_pat}@https://github.com/{owner}/{repo_name}.git"
 
 
 def push_files_to_repo(remote_url: str, files: dict[str, str]) -> None:
@@ -215,7 +215,7 @@ def deploy_vercel_project(vercel_token: str, project_name: str, files: dict[str,
         "target": "production",
         "projectSettings": {"framework": None},
     }
-    r = requests.post("[https://api.vercel.com/v13/deployments](https://api.vercel.com/v13/deployments)", headers=headers, json=body, timeout=90)
+    r = requests.post("https://api.vercel.com/v13/deployments", headers=headers, json=body, timeout=90)
     if not r.ok:
         raise RuntimeError(f"Déploiement Vercel échoué: {r.status_code} {r.text[:400]}")
     data = r.json()
@@ -259,7 +259,7 @@ def main() -> None:
     if gh_pat:
         remote_url = ensure_github_repo(gh_pat, owner, slug)
         push_files_to_repo(remote_url, files)
-        repo_url = f"[https://github.com/](https://github.com/){owner}/{slug}"
+        repo_url = f"https://github.com/{owner}/{slug}"
         print(f"[Engine] Repo GitHub prêt: {repo_url}")
 
     live_url = ""
